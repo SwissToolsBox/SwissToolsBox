@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swiss ToolsBox</title>
+<link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+<div id="root">
+
+  <!-- TITLEBAR -->
+  <div id="titlebar">
+    <div class="titlebar-left">
+      <button class="win-btn" id="btn-sidebar-toggle" title="Toggle sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <svg class="titlebar-logo" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="15" fill="#3B82F6"/>
+        <rect x="6"  y="12" width="20" height="8" rx="1.5" fill="#0F1117"/>
+        <rect x="12" y="6"  width="8"  height="20" rx="1.5" fill="#0F1117"/>
+      </svg>
+      <span class="titlebar-name">SWISS TOOLSBOX</span>
+      <span class="titlebar-version">v1.0.0</span>
+    </div>
+    <div class="titlebar-center">
+      <div class="status-dot" id="status-dot"></div>
+      <span class="status-text" id="status-txt">Prêt</span>
+    </div>
+    <div class="titlebar-right">
+      <button class="win-btn" id="btn-theme" title="Changer le thème">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="win-btn" onclick="openSearch()" title="Recherche (Ctrl+K)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="win-btn" id="btn-min">
+        <svg width="12" height="2" viewBox="0 0 12 2" fill="currentColor"><rect width="12" height="2" rx="1"/></svg>
+      </button>
+      <button class="win-btn" id="btn-max">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="10" height="10" rx="1.5"/></svg>
+      </button>
+      <button class="win-btn close" id="btn-close">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
+      </button>
+    </div>
+    <div id="titlebar-progress"></div>
+  </div>
+
+  <!-- APP -->
+  <div id="app">
+
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+      <div class="sidebar-nav">
+
+        <button class="nav-item active" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="nav-label">Tableau de bord</span>
+        </button>
+
+        <button class="nav-item" data-page="system">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span class="nav-label">Système</span>
+        </button>
+
+        <button class="nav-item" data-page="network">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          <span class="nav-label">Réseau</span>
+        </button>
+
+        <button class="nav-item" data-page="clean">
+          <svg class="nav-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+          <span class="nav-label">Nettoyage</span>
+        </button>
+
+        <button class="nav-item" data-page="security">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="nav-label">Sécurité</span>
+        </button>
+
+        <div class="nav-sep"></div>
+
+        <button class="nav-item" data-page="benchmark">
+          <svg class="nav-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="nav-label">Benchmark</span>
+        </button>
+
+        <button class="nav-item" data-page="gaming">
+          <svg class="nav-icon" viewBox="0 0 24 24"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/><path d="M6 20l-2-2V8a2 2 0 012-2h12a2 2 0 012 2v10l-2 2z"/></svg>
+          <span class="nav-label">Gaming</span>
+        </button>
+
+        <button class="nav-item" data-page="drivers">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+          <span class="nav-label">Drivers</span>
+        </button>
+
+        <button class="nav-item" data-page="repair">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          <span class="nav-label">Réparation</span>
+        </button>
+
+        <div class="nav-sep"></div>
+
+        <button class="nav-item" data-page="deps">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span class="nav-label">Dépendances</span>
+        </button>
+
+        <button class="nav-item" data-page="software">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="nav-label">Logithèque</span>
+        </button>
+
+        <button class="nav-item" data-page="install">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="nav-label">Pré-install</span>
+        </button>
+
+        <button class="nav-item" data-page="fresh-install">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span class="nav-label">Fresh Install</span>
+        </button>
+
+        <button class="nav-item" data-page="smart">
+          <svg class="nav-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span class="nav-label">SMART</span>
+        </button>
+
+        <button class="nav-item" data-page="backup">
+          <svg class="nav-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          <span class="nav-label">Backup</span>
+        </button>
+
+        <button class="nav-item" data-page="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span class="nav-label">Paramètres</span>
+        </button>
+
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-version-badge" onclick="showChangelog('1.0.0')">v1.0.0</div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div id="content">
+
+      <!-- ─── DASHBOARD ──────────────────────────────────── -->
+      <div class="page active card-stagger" id="page-dashboard">
+        <div class="page-header">
+          <div class="page-title">Tableau de bord</div>
+          <div class="page-sub">Vue d'ensemble de votre système</div>
+        </div>
+        <div class="grid-4 card-stagger">
+          <div class="card">
+            <div class="section-title">PROCESSEUR</div>
+            <div class="stat-sm" id="dash-cpu">--</div>
+            <div class="pb-wrap"><div class="pb"><div class="pb-fill" id="dash-cpu-pb"></div></div></div>
+          </div>
+          <div class="card">
+            <div class="section-title">MÉMOIRE</div>
+            <div class="stat-sm" id="dash-ram">--</div>
+            <div class="pb-wrap"><div class="pb"><div class="pb-fill" id="dash-ram-pb"></div></div></div>
+          </div>
+          <div class="card">
+            <div class="section-title">UPTIME</div>
+            <div class="stat-sm" id="dash-uptime">--</div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div class="section-title" style="text-align:center">SCORE SANTÉ</div>
+            <svg id="health-gauge" width="80" height="80" class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg"   cx="50" cy="50" r="42" stroke-width="8"/>
+              <circle class="gauge-fill" cx="50" cy="50" r="42" stroke-width="8" stroke-dasharray="264" stroke-dashoffset="264"/>
+            </svg>
+            <div class="stat-sm" id="health-score-txt" style="margin-top:-4px">--</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">DÉPENDANCES CRITIQUES</div>
+            <div id="dash-deps-status" class="text-muted text-sm">Lancez un scan pour vérifier</div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" onclick="navigateTo('deps')">
+                <svg class="btn-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Scanner
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">ACCÈS RAPIDE</div>
+            <div class="grid-2" style="margin:0">
+              <button class="btn btn-sm" onclick="navigateTo('clean')">Nettoyage</button>
+              <button class="btn btn-sm" onclick="navigateTo('gaming')">Gaming</button>
+              <button class="btn btn-sm" onclick="navigateTo('repair')">Réparation</button>
+              <button class="btn btn-sm" onclick="navigateTo('fresh-install')">Fresh Install</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SYSTÈME ───────────────────────────────────── -->
+      <div class="page card-stagger" id="page-system">
+        <div class="page-header">
+          <div class="page-title">Vue Système</div>
+          <div class="page-sub">Hardware et processus en temps réel</div>
+        </div>
+        <div class="grid-4 card-stagger">
+          <div class="card">
+            <div class="section-title">PROCESSEUR</div>
+            <div class="text-sm font-semibold" id="s-cpu-name">--</div>
+            <div class="text-dim text-sm mt6" id="s-cpu-load">--</div>
+            <div class="text-dim text-xs" id="s-cpu-freq">--</div>
+            <div class="text-dim text-xs" id="s-cpu-temp">--</div>
+            <div class="pb-wrap"><div class="pb"><div class="pb-fill" id="pb-cpu"></div></div></div>
+            <canvas id="graph-cpu" height="40" style="margin-top:8px"></canvas>
+          </div>
+          <div class="card">
+            <div class="section-title">MÉMOIRE RAM</div>
+            <div class="stat-sm" id="s-ram-val">--</div>
+            <div class="text-dim text-xs mt6" id="s-ram-detail">--</div>
+            <div class="text-dim text-xs" id="s-ram-speed">--</div>
+            <div class="pb-wrap"><div class="pb"><div class="pb-fill" id="pb-ram"></div></div></div>
+            <canvas id="graph-ram" height="40" style="margin-top:8px"></canvas>
+          </div>
+          <div class="card">
+            <div class="section-title">GPU</div>
+            <div class="text-sm font-semibold" id="s-gpu-name">--</div>
+            <div class="text-dim text-xs mt6" id="s-gpu-vram">--</div>
+            <div class="text-dim text-xs" id="s-gpu-driver">--</div>
+          </div>
+          <div class="card">
+            <div class="section-title">SYSTÈME</div>
+            <div class="text-sm font-semibold" id="s-os-name">--</div>
+            <div class="text-dim text-xs mt6" id="s-os-build">--</div>
+            <div class="text-dim text-xs" id="s-uptime">--</div>
+            <div class="divider"></div>
+            <div class="text-dim text-xs" id="s-bios-ver">--</div>
+            <div class="text-dim text-xs" id="s-bios-vendor">--</div>
+            <div class="text-dim text-xs" id="s-machine">--</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">DISQUES</div>
+            <div class="item-list" id="s-disks-list" style="max-height:180px"></div>
+          </div>
+          <div class="card">
+            <div class="section-title">TOP PROCESSUS</div>
+            <div class="item-list" id="s-procs-list" style="max-height:180px"></div>
+            <div class="btn-row">
+              <button class="btn btn-danger btn-sm" onclick="killProcess()"
+                data-tooltip="system.kill">
+                <svg class="btn-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                Terminer
+              </button>
+              <button class="btn btn-sm" onclick="loadSystem()">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                Rafraîchir
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">JOURNAL</div>
+          <div class="log" id="log-system"></div>
+        </div>
+      </div>
+
+      <!-- ─── RÉSEAU ────────────────────────────────────── -->
+      <div class="page" id="page-network">
+        <div class="page-header">
+          <div class="page-title">Outils Réseau</div>
+          <div class="page-sub">Diagnostics, analyse et configuration réseau</div>
+        </div>
+        <!-- Tabs -->
+        <div class="row mb12" style="gap:4px;border-bottom:1px solid var(--border-1);padding-bottom:0">
+          <button class="btn btn-ghost net-tab-btn active" data-tab="overview"    onclick="switchNetTab('overview')">Vue générale</button>
+          <button class="btn btn-ghost net-tab-btn"        data-tab="diagnostic"  onclick="switchNetTab('diagnostic')">Diagnostic</button>
+          <button class="btn btn-ghost net-tab-btn"        data-tab="dns"         onclick="switchNetTab('dns')">DNS</button>
+          <button class="btn btn-ghost net-tab-btn"        data-tab="wifi"        onclick="switchNetTab('wifi')">WiFi</button>
+          <button class="btn btn-ghost net-tab-btn"        data-tab="lan"         onclick="switchNetTab('lan')">Scanner LAN</button>
+          <button class="btn btn-ghost net-tab-btn"        data-tab="advanced"    onclick="switchNetTab('advanced')">Outils avancés</button>
+        </div>
+
+        <!-- Vue générale -->
+        <div class="net-tab active card-stagger" data-tab="overview">
+          <div class="grid-3">
+            <div class="card">
+              <div class="section-title">IP LOCALE</div>
+              <div class="stat-sm" id="n-localip">--</div>
+              <div class="text-dim text-xs mt6" id="n-gateway">--</div>
+              <div class="text-dim text-xs" id="n-mac">--</div>
+              <div class="text-dim text-xs" id="n-adapter">--</div>
+            </div>
+            <div class="card">
+              <div class="section-title">IP PUBLIQUE</div>
+              <div class="stat-sm" id="n-pubip">--</div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" onclick="getPublicIp()">
+                  <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                  Récupérer
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="section-title">DNS ACTUEL</div>
+              <div class="text-sm" id="n-dns">--</div>
+              <div class="btn-row" style="flex-wrap:wrap">
+                <button class="btn btn-sm" onclick="setDns('8.8.8.8','8.8.4.4','Google')">Google</button>
+                <button class="btn btn-sm" onclick="setDns('1.1.1.1','1.0.0.1','Cloudflare')">Cloudflare</button>
+                <button class="btn btn-sm" onclick="setDns('208.67.222.222','208.67.220.220','OpenDNS')">OpenDNS</button>
+                <button class="btn btn-sm" onclick="setDns('9.9.9.9','149.112.112.112','Quad9')">Quad9</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <div class="section-title">TRAFIC</div>
+              <div class="row mb6"><span class="text-dim text-sm">Envoyé</span><span class="text-sm font-semibold" id="n-sent" style="margin-left:auto">--</span></div>
+              <div class="row"><span class="text-dim text-sm">Reçu</span><span class="text-sm font-semibold" id="n-recv" style="margin-left:auto">--</span></div>
+            </div>
+            <div class="card">
+              <div class="section-title">TYPE DE CONNEXION</div>
+              <div class="stat-sm" id="n-type">--</div>
+            </div>
+            <div class="card">
+              <div class="section-title">ACTIONS RAPIDES</div>
+              <button class="btn btn-sm btn-full mb6" onclick="psCmd_net('flush_dns')">Vider cache DNS</button>
+              <button class="btn btn-sm btn-full" onclick="loadNetwork()">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                Rafraîchir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagnostic -->
+        <div class="net-tab" data-tab="diagnostic">
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-title">PING AVANCÉ</div>
+              <div class="inp-row">
+                <input class="inp" id="ping-host" value="8.8.8.8" placeholder="Host / IP">
+                <input class="inp" id="ping-count" value="4" type="number" min="1" max="20" style="width:60px;flex:none">
+                <button class="btn btn-primary" onclick="doPing()">Ping</button>
+                <button class="btn" onclick="doTracert()" data-tooltip="repair.sfc">Tracert</button>
+                <button class="btn" onclick="doWhois()">Whois</button>
+              </div>
+              <div class="log" id="log-ping" style="height:200px"></div>
+            </div>
+            <div class="card">
+              <div class="section-title">SCAN DE PORTS</div>
+              <div class="inp-row">
+                <input class="inp" id="scan-host"  value="127.0.0.1" placeholder="Host / IP">
+                <input class="inp" id="scan-range" value="1-1024" placeholder="1-1024" style="width:90px;flex:none">
+                <button class="btn btn-primary" onclick="scanPorts()">Scanner</button>
+              </div>
+              <div class="log" id="log-ports" style="height:200px"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DNS -->
+        <div class="net-tab" data-tab="dns">
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-title">NSLOOKUP</div>
+              <div class="inp-row">
+                <input class="inp" id="nslookup-host" value="google.com" placeholder="Domaine">
+                <select class="inp" id="nslookup-type" style="width:80px;flex:none">
+                  <option>A</option><option>AAAA</option><option>MX</option>
+                  <option>TXT</option><option>CNAME</option><option>NS</option><option>PTR</option>
+                </select>
+                <button class="btn btn-primary" onclick="doNslookup()">Résoudre</button>
+              </div>
+              <div class="log" id="log-dns" style="height:160px"></div>
+            </div>
+            <div class="card">
+              <div class="section-title">BENCHMARK DNS</div>
+              <button class="btn btn-primary btn-sm mb10" onclick="dnsBenchmark()">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                Lancer le benchmark
+              </button>
+              <div id="dns-bench-results"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WiFi -->
+        <div class="net-tab" data-tab="wifi">
+          <div class="grid-3">
+            <div class="card">
+              <div class="section-title">SIGNAL ACTUEL</div>
+              <div class="stat-val" id="wifi-signal">--</div>
+              <div class="text-dim text-sm mt6" id="wifi-ssid">--</div>
+              <button class="btn btn-sm mt10" onclick="loadWifi()">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                Actualiser
+              </button>
+            </div>
+            <div class="card">
+              <div class="section-title">RÉSEAU</div>
+              <div class="text-dim text-sm">Adaptateur WiFi actif</div>
+              <div class="text-dim text-xs mt6" id="wifi-adapter">--</div>
+            </div>
+            <div class="card">
+              <div class="section-title">ACTIONS</div>
+              <button class="btn btn-sm btn-full mb6" onclick="loadWifi()">Actualiser WiFi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scanner LAN -->
+        <div class="net-tab" data-tab="lan">
+          <div class="card mb12">
+            <div class="row mb10">
+              <div class="section-title grow">SCANNER LAN</div>
+              <button class="btn btn-primary" onclick="scanLan()">
+                <svg class="btn-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Scanner le réseau
+              </button>
+            </div>
+            <div class="item-list" id="lan-results" style="max-height:300px">
+              <div class="empty-state"><p>Cliquez sur Scanner pour détecter les appareils</p></div>
+            </div>
+            <div class="log" id="log-lan" style="height:80px;margin-top:10px"></div>
+          </div>
+        </div>
+
+        <!-- Outils avancés -->
+        <div class="net-tab" data-tab="advanced">
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-title">ADAPTATEURS RÉSEAU</div>
+              <button class="btn btn-sm mb10" onclick="showAdapters()">Voir les adaptateurs</button>
+              <div class="log" id="log-adapters" style="height:120px"></div>
+            </div>
+            <div class="card">
+              <div class="section-title">RESET RÉSEAU</div>
+              <button class="btn btn-danger btn-full mb6" onclick="resetNetwork()"
+                data-tooltip="network.reset_net">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+                Reset complet (Winsock + TCP/IP + DNS)
+              </button>
+              <button class="btn btn-sm btn-full mb6" onclick="renewDhcp()">Renouveler DHCP</button>
+              <button class="btn btn-sm btn-full" onclick="exportNetConfig()">Exporter configuration</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt10">
+          <div class="section-title">JOURNAL RÉSEAU</div>
+          <div class="log" id="log-network"></div>
+        </div>
+      </div>
+
+      <!-- ─── NETTOYAGE ─────────────────────────────────── -->
+      <div class="page card-stagger" id="page-clean">
+        <div class="page-header">
+          <div class="page-title">Nettoyage Système</div>
+          <div class="page-sub">Libérez de l'espace disque</div>
+        </div>
+        <div class="grid-4 card-stagger">
+          <div class="card">
+            <div class="section-title">TEMP WINDOWS</div>
+            <div class="stat-sm" id="c-tmpwin">--</div>
+            <div class="pb-wrap"><div class="pb"><div class="pb-fill" id="pb-clean-windows_temp"></div></div></div>
+            <div class="btn-row"><button class="btn btn-danger btn-sm" onclick="cleanDir('windows_temp')" data-tooltip="clean.temp_win">Nettoyer</button></div>
+          </div>
+          <div class="card">
+            <div class="section-title">TEMP UTILISATEUR</div>
+            <div class="stat-sm" id="c-tmpusr">--</div>
+            <div class="pb-wrap"><div class="pb"><div class="pb-fill" id="pb-clean-user_temp"></div></div></div>
+            <div class="btn-row"><button class="btn btn-danger btn-sm" onclick="cleanDir('user_temp')">Nettoyer</button></div>
+          </div>
+          <div class="card">
+            <div class="section-title">CORBEILLE</div>
+            <div class="stat-sm" id="c-recycle">--</div>
+            <div class="btn-row"><button class="btn btn-danger btn-sm" onclick="emptyRecycle()">Vider</button></div>
+          </div>
+          <div class="card">
+            <div class="section-title">PREFETCH</div>
+            <div class="stat-sm" id="c-prefetch">--</div>
+            <div class="btn-row"><button class="btn btn-sm" onclick="cleanDir('prefetch')">Nettoyer</button></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">NETTOYAGE AVANCÉ</div>
+            <button class="btn btn-sm btn-full mb6" onclick="cleanDir('thumbnails')">Cache thumbnails</button>
+            <button class="btn btn-sm btn-full mb6" onclick="cleanDir('windows_update')">Cache Windows Update</button>
+            <button class="btn btn-sm btn-full mb6" onclick="cleanDir('recent')">Fichiers récents</button>
+            <button class="btn btn-sm btn-full mb6" onclick="cleanLogs()">Logs Event Viewer</button>
+            <button class="btn btn-sm btn-full mb6" onclick="analyzeWinSxS()">Analyser WinSxS</button>
+            <button class="btn btn-sm btn-full mb6" onclick="compressWinSxS()" data-tooltip="clean.winsxs_compress">Compresser WinSxS (DISM)</button>
+            <button class="btn btn-sm btn-full mb6" onclick="bigFiles()">Top 20 fichiers lourds</button>
+            <div class="divider"></div>
+            <button class="btn btn-primary btn-full" onclick="cleanAll()" style="font-weight:600">
+              <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              TOUT NETTOYER
+            </button>
+          </div>
+          <div class="card">
+            <div class="row mb10">
+              <div class="section-title grow">ANALYSE</div>
+              <button class="btn btn-sm" onclick="analyzeClean()">Analyser</button>
+            </div>
+            <div class="log" id="log-clean" style="height:280px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SÉCURITÉ ───────────────────────────────────── -->
+      <div class="page card-stagger" id="page-security">
+        <div class="page-header">
+          <div class="page-title">Sécurité Système</div>
+          <div class="page-sub">Firewall, Defender, démarrage et audit</div>
+        </div>
+        <div class="grid-3 card-stagger">
+          <div class="card">
+            <div class="section-title">FIREWALL</div>
+            <div class="dep-status" id="sec-fw-status">--</div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" onclick="setFirewall(true)">Activer</button>
+              <button class="btn btn-danger btn-sm" onclick="setFirewall(false)" data-tooltip="security.disable_fw">Désactiver</button>
+            </div>
+            <button class="btn btn-sm btn-full mt6" onclick="loadFwRules()">Voir les règles</button>
+          </div>
+          <div class="card">
+            <div class="section-title">WINDOWS DEFENDER</div>
+            <div class="dep-status" id="sec-def-status">--</div>
+            <div class="btn-row">
+              <button class="btn btn-sm" onclick="api.ps.run('security','defender-scan')">Scan rapide</button>
+              <button class="btn btn-sm" onclick="api.ps.run('security','defender-update')">MAJ defs</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">MISES À JOUR</div>
+            <button class="btn btn-primary btn-sm btn-full mb6" onclick="api.shell.url('ms-settings:windowsupdate')">Vérifier MAJ</button>
+            <button class="btn btn-sm btn-full mb6" onclick="api.shell.url('ms-settings:windowsupdate-history')">Historique MAJ</button>
+            <button class="btn btn-sm btn-full mb6" onclick="pauseWU()" data-tooltip="security.wu_pause">Pause MAJ</button>
+            <button class="btn btn-sm btn-full" onclick="resumeWU()">Reprendre MAJ</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="row mb10">
+              <div class="section-title grow">DÉMARRAGE AUTO</div>
+              <button class="btn btn-sm" onclick="loadStartup()">Charger</button>
+            </div>
+            <div class="item-list" id="startup-list" style="max-height:200px">
+              <div class="empty-state"><p>Cliquez sur Charger</p></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-danger btn-sm" onclick="api.shell.url('ms-settings:startupapps')">Gérer le démarrage</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">AUDIT</div>
+            <button class="btn btn-sm btn-full mb6" onclick="auditServices()">Services suspects</button>
+            <button class="btn btn-sm btn-full mb6" onclick="listConnections()">Connexions actives</button>
+            <button class="btn btn-sm btn-full mb6" onclick="loadKbList()">Liste des KB</button>
+            <div class="log" id="log-security" style="height:130px;margin-top:8px"></div>
+          </div>
+        </div>
+
+        <!-- RDP & Ports pare-feu -->
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card">
+            <div class="section-title">BUREAU À DISTANCE (RDP)</div>
+            <div class="row mb8" style="align-items:center;gap:8px">
+              <span class="dep-status bad" id="rdp-status-txt">--</span>
+              <button class="btn btn-sm" onclick="loadRdpStatus()">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                Rafraîchir
+              </button>
+            </div>
+            <div class="row mb8" style="gap:16px">
+              <span class="text-dim text-sm">Port : <strong id="rdp-port-val">3389</strong></span>
+              <span class="text-dim text-sm">NLA : <strong id="rdp-nla-val">--</strong></span>
+            </div>
+            <div class="btn-row mb8">
+              <button class="btn btn-primary btn-sm" onclick="setRdp(true)">Activer RDP</button>
+              <button class="btn btn-danger btn-sm" onclick="setRdp(false)">Désactiver</button>
+            </div>
+            <div class="inp-row">
+              <input class="inp" id="rdp-port-inp" type="number" value="3389" min="1" max="65535" style="width:90px;flex:none" placeholder="Port">
+              <button class="btn btn-sm grow" onclick="setRdpPort()">Changer le port</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">GESTION DES PORTS</div>
+            <div class="inp-row mb6">
+              <input class="inp" id="fw-port-inp" placeholder="Port (ex : 8080)" style="flex:1">
+              <select class="inp" id="fw-proto-sel" style="width:70px;flex:none">
+                <option value="TCP">TCP</option>
+                <option value="UDP">UDP</option>
+              </select>
+            </div>
+            <div class="btn-row mb10">
+              <button class="btn btn-primary btn-sm" onclick="openPort()">
+                <svg class="btn-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Ouvrir
+              </button>
+              <button class="btn btn-danger btn-sm" onclick="blockPort()">
+                <svg class="btn-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                Bloquer
+              </button>
+              <button class="btn btn-sm" onclick="deletePort()">Supprimer</button>
+              <button class="btn btn-sm" onclick="listFwPorts()">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                Lister
+              </button>
+            </div>
+            <div class="item-list" id="fw-ports-list" style="max-height:130px">
+              <div class="empty-state"><p>Cliquez sur Lister</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── BENCHMARK ─────────────────────────────────── -->
+      <div class="page card-stagger" id="page-benchmark">
+        <div class="page-header">
+          <div class="page-title">Benchmark</div>
+          <div class="page-sub">Testez les performances de votre matériel</div>
+        </div>
+        <div class="grid-3 card-stagger">
+          <div class="card">
+            <div class="section-title">PROCESSEUR</div>
+            <div class="stat-val" id="bench-cpu-score">--</div>
+            <div class="text-dim text-sm" id="bench-cpu-sub">Score</div>
+            <div class="pb-wrap"><div class="pb"><div class="pb-fill" id="pb-bench-cpu"></div></div></div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="bench-btn-cpu" onclick="runBenchmark('cpu')">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Lancer CPU
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">MÉMOIRE RAM</div>
+            <div class="stat-val" id="bench-ram-score">--</div>
+            <div class="text-dim text-sm" id="bench-ram-sub">GB/s</div>
+            <div class="pb-wrap"><div class="pb"><div class="pb-fill" id="pb-bench-ram"></div></div></div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="bench-btn-ram" onclick="runBenchmark('ram')">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Lancer RAM
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">DISQUE</div>
+            <div class="stat-val" id="bench-disk-score">--</div>
+            <div class="text-dim text-sm" id="bench-disk-sub">MB/s</div>
+            <div class="pb-wrap"><div class="pb"><div class="pb-fill" id="pb-bench-disk"></div></div></div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="bench-btn-disk" onclick="runBenchmark('disk')">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Lancer Disque
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">RÉSULTATS</div>
+          <div class="log" id="log-bench" style="height:200px"></div>
+        </div>
+      </div>
+
+      <!-- ─── GAMING ────────────────────────────────────── -->
+      <div class="page card-stagger" id="page-gaming">
+        <div class="page-header">
+          <div class="page-title">Tweaks Gaming</div>
+          <div class="page-sub">Optimisations latence, GPU et système</div>
+        </div>
+        <div class="card mb12">
+          <div class="row" style="align-items:center;gap:8px">
+            <span class="section-title" style="margin:0">MODE :</span>
+            <button class="btn btn-sm gamemode-btn active" data-mode="safe"     onclick="setGameMode('safe')">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              Safe
+            </button>
+            <button class="btn btn-sm gamemode-btn" data-mode="balanced" onclick="setGameMode('balanced')">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Balanced
+            </button>
+            <button class="btn btn-sm btn-danger gamemode-btn" data-mode="extreme" onclick="setGameMode('extreme')">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Extreme
+            </button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">RÉSEAU / LATENCE</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div class="row" style="justify-content:space-between">
+                <span class="text-sm">Désactiver algorithme de Nagle</span>
+                <div class="row" style="gap:6px">
+                  <span class="badge badge-safe">Safe</span>
+                  <button class="btn btn-sm btn-primary" onclick="applyGamingTweak('disable-nagle','Nagle Algorithm')" data-tooltip="gaming.disable_nagle">Appliquer</button>
+                </div>
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <span class="text-sm">Priorité réseau Gaming</span>
+                <div class="row" style="gap:6px">
+                  <span class="badge badge-safe">Safe</span>
+                  <button class="btn btn-sm btn-primary" onclick="applyGamingTweak('net-priority','Priorité réseau')" data-tooltip="gaming.net_priority">Appliquer</button>
+                </div>
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <span class="text-sm">Optimiser les buffers réseau</span>
+                <div class="row" style="gap:6px">
+                  <span class="badge badge-safe">Safe</span>
+                  <button class="btn btn-sm btn-primary" onclick="applyGamingTweak('optimize-buffers','Buffers réseau')" data-tooltip="gaming.optimize_buffers">Appliquer</button>
+                </div>
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <span class="text-sm">Désactiver throttling CPU réseau</span>
+                <div class="row" style="gap:6px">
+                  <span class="badge badge-balanced">Balanced</span>
+                  <button class="btn btn-sm" onclick="applyGamingTweak('disable-throttle','Throttling CPU')" data-tooltip="gaming.disable_throttle">Appliquer</button>
+                </div>
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <span class="text-sm">Timer résolution 0.5ms</span>
+                <div class="row" style="gap:6px">
+                  <span class="badge badge-balanced">Balanced</span>
+                  <span class="badge badge-info">Reboot</span>
+                  <button class="btn btn-sm" onclick="applyGamingTweak('timer-resolution','Timer résolution')" data-tooltip="gaming.timer_resolution">Appliquer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">GPU & SYSTÈME</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div class="row" style="justify-content:space-between">
+                <span class="text-sm">GPU Hardware Scheduling</span>
+                <div class="row" style="gap:6px">
+                  <span class="badge badge-balanced">Balanced</span>
+                  <span class="badge badge-info">Reboot</span>
+                  <button class="btn btn-sm" onclick="applyGamingTweak('gpu-scheduling','GPU Scheduling')" data-tooltip="gaming.gpu_scheduling">Appliquer</button>
+                </div>
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <span class="text-sm">Désactiver HPET</span>
+                <div class="row" style="gap:6px">
+                  <span class="badge badge-balanced">Balanced</span>
+                  <span class="badge badge-info">Reboot</span>
+                  <button class="btn btn-sm" onclick="applyGamingTweak('disable-hpet','HPET')" data-tooltip="gaming.disable_hpet">Appliquer</button>
+                </div>
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <span class="text-sm">Priorité HIGH pour les jeux</span>
+                <div class="row" style="gap:6px">
+                  <span class="badge badge-safe">Safe</span>
+                  <button class="btn btn-sm btn-primary" onclick="applyGamingTweak('game-priority','Priorité processus')" data-tooltip="gaming.game_priority">Appliquer</button>
+                </div>
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <span class="text-sm">Désactiver Xbox Game Bar</span>
+                <div class="row" style="gap:6px">
+                  <span class="badge badge-safe">Safe</span>
+                  <button class="btn btn-sm btn-primary" onclick="applyGamingTweak('disable-gamebar','Xbox Game Bar')" data-tooltip="gaming.disable_gamebar">Appliquer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">PROFIL COMPLET</div>
+            <button class="btn btn-primary btn-full mb6" style="font-weight:600" onclick="applyGamingProfile()">
+              <svg class="btn-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              APPLIQUER PROFIL GAMING
+            </button>
+            <button class="btn btn-sm btn-full" onclick="applyGamingTweak('restore-defaults','Restaurer défauts')">Restaurer les défauts</button>
+          </div>
+          <div class="card">
+            <div class="section-title">JOURNAL</div>
+            <div class="log" id="log-gaming" style="height:100px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── DRIVERS ───────────────────────────────────── -->
+      <div class="page card-stagger" id="page-drivers">
+        <div class="page-header">
+          <div class="page-title">Gestionnaire de Drivers</div>
+          <div class="page-sub">Listez, filtrez, exportez et sauvegardez vos pilotes</div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="row mb10">
+              <div class="section-title grow">PILOTES INSTALLÉS</div>
+              <button class="btn btn-sm" onclick="loadDrivers('list')">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                Charger
+              </button>
+            </div>
+            <div class="item-list" id="drivers-list" style="max-height:320px">
+              <div class="empty-state"><p>Cliquez sur Charger pour afficher les drivers</p></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">ACTIONS</div>
+            <button class="btn btn-sm btn-full mb6" onclick="loadDrivers('third-party')">Drivers tiers uniquement</button>
+            <button class="btn btn-sm btn-full mb6" onclick="loadDrivers('recent')">Drivers récents (30j)</button>
+            <button class="btn btn-sm btn-full mb6" onclick="exportDrivers()">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exporter liste (TXT)
+            </button>
+            <button class="btn btn-primary btn-sm btn-full mb6" onclick="backupDrivers()">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Sauvegarder via DISM
+            </button>
+            <div class="divider"></div>
+            <button class="btn btn-sm btn-full mb6" onclick="api.shell.url('devmgmt.msc')">Gestionnaire périphériques</button>
+            <button class="btn btn-sm btn-full" onclick="api.ps.run('drivers','verifier')">Driver Verifier</button>
+            <div class="section-title" style="margin-top:12px">JOURNAL</div>
+            <div class="log" id="log-drivers" style="height:100px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── RÉPARATION ────────────────────────────────── -->
+      <div class="page card-stagger" id="page-repair">
+        <div class="page-header">
+          <div class="page-title">Réparation Windows</div>
+          <div class="page-sub">SFC, DISM, ChkDsk, BCD, GPO et plus</div>
+        </div>
+        <div class="grid-3 card-stagger">
+          <div class="card">
+            <div class="section-title">SFC</div>
+            <button class="btn btn-primary btn-full mb6" onclick="runRepair('sfc','SFC /scannow')" data-tooltip="repair.sfc">
+              sfc /scannow
+            </button>
+            <button class="btn btn-sm btn-full" onclick="runRepair('sfc-verify','SFC /verifyonly')">
+              SFC analyse seulement
+            </button>
+          </div>
+          <div class="card">
+            <div class="section-title">DISM</div>
+            <button class="btn btn-primary btn-full mb6" onclick="runRepair('dism-restore','DISM RestoreHealth')" data-tooltip="repair.dism_restore">
+              DISM RestoreHealth
+            </button>
+            <button class="btn btn-sm btn-full mb6" onclick="runRepair('dism-check','DISM CheckHealth')">DISM CheckHealth</button>
+            <button class="btn btn-sm btn-full" onclick="runRepair('dism-scan','DISM ScanHealth')">DISM ScanHealth</button>
+          </div>
+          <div class="card">
+            <div class="section-title">CHKDSK</div>
+            <div class="inp-row mb6">
+              <input class="inp" id="chkdsk-drive" value="C:" style="width:70px;flex:none">
+              <button class="btn btn-sm grow" onclick="runRepair('chkdsk','ChkDsk lecture')">ChkDsk lecture</button>
+            </div>
+            <button class="btn btn-danger btn-full" onclick="runRepair('chkdsk-full','ChkDsk /f /r')">
+              ChkDsk /f /r (planifié reboot)
+            </button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">RÉPARATIONS AVANCÉES</div>
+            <button class="btn btn-danger btn-full mb6" onclick="runRepair('bcd','Reconstruire BCD')" data-tooltip="repair.bcd">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Reconstruire BCD
+            </button>
+            <button class="btn btn-danger btn-full mb6" onclick="runRepair('mbr','Réparer MBR')" data-tooltip="repair.mbr">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Réparer MBR
+            </button>
+            <button class="btn btn-sm btn-full mb6" onclick="runRepair('gpo-reset','Reset GPO')">Réinitialiser stratégies groupe</button>
+            <button class="btn btn-sm btn-full mb6" onclick="runRepair('store-reset','Reset Store')">Vider cache Windows Store</button>
+            <button class="btn btn-sm btn-full mb6" onclick="runRepair('network-reset','Reset réseau')">Reset réseau complet</button>
+            <button class="btn btn-sm btn-full" onclick="api.shell.url('https://support.microsoft.com/en-us/topic/microsoft-net-framework-repair-tool-is-available-942a01e3')">Réparer .NET Framework</button>
+          </div>
+          <div class="card">
+            <div class="section-title">JOURNAL</div>
+            <div class="log" id="log-repair" style="height:290px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── DÉPENDANCES ───────────────────────────────── -->
+      <div class="page card-stagger" id="page-deps">
+        <div class="page-header">
+          <div class="page-title">Dépendances & Santé</div>
+          <div class="page-sub">Analyse automatique des runtimes et composants système</div>
+        </div>
+        <div class="card mb12">
+          <div style="display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:center">
+            <div>
+              <div class="section-title">SCORE DE SANTÉ GLOBAL</div>
+              <div class="stat-val" id="deps-score-txt" style="font-size:52px">--</div>
+              <div class="text-dim text-sm mt6" id="deps-score-sub">Lancez un scan pour obtenir votre score</div>
+              <div class="health-bar-big mt10">
+                <div class="health-bar-fill" id="deps-health-bar"></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+              <svg id="deps-gauge" width="100" height="100" class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg"   cx="50" cy="50" r="42" stroke-width="8"/>
+                <circle class="gauge-fill" cx="50" cy="50" r="42" stroke-width="8" stroke-dasharray="264" stroke-dashoffset="264"/>
+              </svg>
+              <div class="btn-row" style="justify-content:center">
+                <button class="btn btn-primary" id="btn-scan-deps" onclick="runDepScan()">
+                  <svg class="btn-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  Scanner
+                </button>
+                <button class="btn btn-danger" id="btn-fix-all" onclick="fixAllDeps()" disabled>Tout réparer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb12">
+          <div class="section-title">ÉTAT DES COMPOSANTS</div>
+          <div id="deps-list">
+            <!-- Dépendances générées dynamiquement -->
+            <div class="dep-row" data-dep="dotnet8">
+              <span class="dep-name">.NET 8 Runtime <span style="color:var(--danger);font-size:10px">*critique</span></span>
+              <span class="dep-ver" id="depver-dotnet8">--</span>
+              <span class="dep-status" id="depstat-dotnet8">--</span>
+              <div class="pb" style="height:8px"><div class="pb-fill" id="deppb-dotnet8" style="width:0%"></div></div>
+              <button class="btn btn-danger btn-sm dep-fix-btn" onclick="repairDep('dotnet8','Microsoft.DotNet.Runtime.8')" disabled>Réparer</button>
+            </div>
+            <div class="dep-row" data-dep="dotnet6">
+              <span class="dep-name">.NET 6 Runtime</span>
+              <span class="dep-ver" id="depver-dotnet6">--</span>
+              <span class="dep-status" id="depstat-dotnet6">--</span>
+              <div class="pb" style="height:8px"><div class="pb-fill" id="deppb-dotnet6" style="width:0%"></div></div>
+              <button class="btn btn-danger btn-sm dep-fix-btn" onclick="repairDep('dotnet6','Microsoft.DotNet.Runtime.6')" disabled>Réparer</button>
+            </div>
+            <div class="dep-row" data-dep="netfx48">
+              <span class="dep-name">.NET Framework 4.8 <span style="color:var(--danger);font-size:10px">*critique</span></span>
+              <span class="dep-ver" id="depver-netfx48">--</span>
+              <span class="dep-status" id="depstat-netfx48">--</span>
+              <div class="pb" style="height:8px"><div class="pb-fill" id="deppb-netfx48" style="width:0%"></div></div>
+              <button class="btn btn-danger btn-sm dep-fix-btn" onclick="repairDep('netfx48','Microsoft.DotNet.Framework.DeveloperPack_4')" disabled>Réparer</button>
+            </div>
+            <div class="dep-row" data-dep="vcrx64">
+              <span class="dep-name">VC++ Redist x64 <span style="color:var(--danger);font-size:10px">*critique</span></span>
+              <span class="dep-ver" id="depver-vcrx64">--</span>
+              <span class="dep-status" id="depstat-vcrx64">--</span>
+              <div class="pb" style="height:8px"><div class="pb-fill" id="deppb-vcrx64" style="width:0%"></div></div>
+              <button class="btn btn-danger btn-sm dep-fix-btn" onclick="repairDep('vcrx64','Microsoft.VCRedist.2015+.x64')" disabled>Réparer</button>
+            </div>
+            <div class="dep-row" data-dep="vcrx86">
+              <span class="dep-name">VC++ Redist x86 <span style="color:var(--danger);font-size:10px">*critique</span></span>
+              <span class="dep-ver" id="depver-vcrx86">--</span>
+              <span class="dep-status" id="depstat-vcrx86">--</span>
+              <div class="pb" style="height:8px"><div class="pb-fill" id="deppb-vcrx86" style="width:0%"></div></div>
+              <button class="btn btn-danger btn-sm dep-fix-btn" onclick="repairDep('vcrx86','Microsoft.VCRedist.2015+.x86')" disabled>Réparer</button>
+            </div>
+            <div class="dep-row" data-dep="directx">
+              <span class="dep-name">DirectX Runtime</span>
+              <span class="dep-ver" id="depver-directx">--</span>
+              <span class="dep-status" id="depstat-directx">--</span>
+              <div class="pb" style="height:8px"><div class="pb-fill" id="deppb-directx" style="width:0%"></div></div>
+              <button class="btn btn-danger btn-sm dep-fix-btn" onclick="repairDep('directx','')" disabled>Réparer</button>
+            </div>
+            <div class="dep-row" data-dep="webview2">
+              <span class="dep-name">WebView2 Runtime</span>
+              <span class="dep-ver" id="depver-webview2">--</span>
+              <span class="dep-status" id="depstat-webview2">--</span>
+              <div class="pb" style="height:8px"><div class="pb-fill" id="deppb-webview2" style="width:0%"></div></div>
+              <button class="btn btn-danger btn-sm dep-fix-btn" onclick="repairDep('webview2','Microsoft.EdgeWebView2Runtime')" disabled>Réparer</button>
+            </div>
+            <div class="dep-row" data-dep="java">
+              <span class="dep-name">Java JRE</span>
+              <span class="dep-ver" id="depver-java">--</span>
+              <span class="dep-status" id="depstat-java">--</span>
+              <div class="pb" style="height:8px"><div class="pb-fill" id="deppb-java" style="width:0%"></div></div>
+              <button class="btn btn-danger btn-sm dep-fix-btn" onclick="repairDep('java','Oracle.JavaRuntimeEnvironment')" disabled>Réparer</button>
+            </div>
+            <div class="dep-row" data-dep="winget">
+              <span class="dep-name">Winget <span style="color:var(--danger);font-size:10px">*critique</span></span>
+              <span class="dep-ver" id="depver-winget">--</span>
+              <span class="dep-status" id="depstat-winget">--</span>
+              <div class="pb" style="height:8px"><div class="pb-fill" id="deppb-winget" style="width:0%"></div></div>
+              <button class="btn btn-danger btn-sm dep-fix-btn" disabled>Réparer</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">JOURNAL</div>
+          <div class="log" id="log-deps"></div>
+        </div>
+      </div>
+
+      <!-- ─── LOGITHÈQUE ────────────────────────────────── -->
+      <div class="page" id="page-software">
+        <div class="page-header">
+          <div class="page-title">Logithèque</div>
+          <div class="page-sub">Catalogue d'applications — installation silencieuse via winget</div>
+        </div>
+        <div class="card mb12">
+          <div class="section-title">PACKS PRÉDÉFINIS</div>
+          <div class="row" style="flex-wrap:wrap;gap:6px">
+            <button class="btn btn-sm" onclick="installPack('gaming')">Pack Gaming</button>
+            <button class="btn btn-sm" onclick="installPack('dev')">Pack Dev</button>
+            <button class="btn btn-sm" onclick="installPack('bureau')">Pack Bureau</button>
+            <button class="btn btn-sm" onclick="installPack('streaming')">Pack Streaming</button>
+            <button class="btn btn-sm" onclick="installPack('creator')">Pack Creator</button>
+          </div>
+        </div>
+        <div class="row mb12" style="gap:8px">
+          <input class="inp grow" id="soft-filter" placeholder="Rechercher une application..." oninput="renderSoftware()">
+          <select class="inp" id="soft-cat" style="width:180px" onchange="renderSoftware()">
+            <option value="">Toutes les catégories</option>
+            <option>Capture</option><option>Navigateur</option><option>Média</option>
+            <option>Outils</option><option>Monitoring</option><option>Communication</option>
+            <option>Dev</option><option>Sécurité</option><option>Système</option>
+          </select>
+          <button class="btn" onclick="selectedSoft.clear();renderSoftware()">Effacer</button>
+        </div>
+        <div id="soft-panel" style="max-height:420px;overflow-y:auto;margin-bottom:12px"></div>
+        <div class="row">
+          <div class="log grow" id="log-soft" style="height:80px"></div>
+          <div class="col" style="margin-left:12px;gap:6px">
+            <button class="btn btn-primary" id="btn-install-sel" onclick="installSelected()" disabled>Installer la sélection</button>
+            <button class="btn" onclick="updateAllSoft()">
+              <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              Mettre à jour tout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── PRÉ-INSTALLATION ──────────────────────────── -->
+      <div class="page card-stagger" id="page-install">
+        <div class="page-header">
+          <div class="page-title">Pré-installation</div>
+          <div class="page-sub">Runtimes, dépendances et fonctionnalités Windows</div>
+        </div>
+        <div class="grid-4 card-stagger">
+          <div class="card"><div class="section-title">.NET RUNTIME</div><div class="text-sm" id="i-dotnet">--</div><div class="btn-row"><button class="btn btn-sm" onclick="detectRuntime('dotnet')">Détecter</button></div></div>
+          <div class="card"><div class="section-title">VC++ REDIST</div><div class="text-sm" id="i-vcpp">--</div><div class="btn-row"><button class="btn btn-sm" onclick="detectRuntime('vcpp')">Détecter</button></div></div>
+          <div class="card"><div class="section-title">DIRECTX</div><div class="text-sm" id="i-directx">--</div><div class="btn-row"><button class="btn btn-sm" onclick="detectRuntime('directx')">Détecter</button></div></div>
+          <div class="card"><div class="section-title">WINGET</div><div class="text-sm" id="i-winget">--</div><div class="btn-row"><button class="btn btn-sm" onclick="detectRuntime('winget')">Détecter</button></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">RUNTIMES & FRAMEWORKS</div>
+            <button class="btn btn-primary btn-full mb6" onclick="wingetInstall('Microsoft.DotNet.Runtime.8')">.NET 8 Runtime (x64)</button>
+            <button class="btn btn-sm btn-full mb6" onclick="wingetInstall('Microsoft.DotNet.Runtime.6')">.NET 6 Runtime (x64)</button>
+            <button class="btn btn-sm btn-full mb6" onclick="wingetInstall('Microsoft.DotNet.Framework.DeveloperPack_4')">.NET Framework 4.8</button>
+            <button class="btn btn-primary btn-full mb6" onclick="wingetInstall('Microsoft.VCRedist.2015+.x64')">VC++ Redist x64</button>
+            <button class="btn btn-sm btn-full mb6" onclick="wingetInstall('Microsoft.VCRedist.2015+.x86')">VC++ Redist x86</button>
+            <button class="btn btn-sm btn-full mb6" onclick="api.shell.url('https://www.microsoft.com/fr-fr/download/details.aspx?id=35')">DirectX Runtime</button>
+            <button class="btn btn-sm btn-full mb6" onclick="wingetInstall('Oracle.JavaRuntimeEnvironment')">Java JRE</button>
+            <button class="btn btn-sm btn-full" onclick="wingetInstall('Microsoft.EdgeWebView2Runtime')">WebView2 Runtime</button>
+          </div>
+          <div class="card">
+            <div class="section-title">FONCTIONNALITÉS WINDOWS</div>
+            <button class="btn btn-sm btn-full mb6" onclick="enableFeature('Microsoft-Hyper-V-All')">Activer Hyper-V</button>
+            <button class="btn btn-primary btn-sm btn-full mb6" onclick="enableWsl()">Activer WSL 2</button>
+            <button class="btn btn-sm btn-full mb6" onclick="enableFeature('NetFx3')">Activer .NET 3.5 (legacy)</button>
+            <button class="btn btn-sm btn-full mb6" onclick="enableFeature('Containers-DisposableClientVM')">Windows Sandbox</button>
+            <button class="btn btn-sm btn-full mb6" onclick="enableSsh()">OpenSSH Client</button>
+            <button class="btn btn-sm btn-full mb6" onclick="enableFeature('TelnetClient')">Telnet Client</button>
+            <div class="section-title" style="margin-top:12px">PROFILS GROUPÉS</div>
+            <button class="btn btn-sm btn-full mb6" onclick="installProfile('bureau')">Profil Bureau</button>
+            <button class="btn btn-sm btn-full mb6" onclick="installProfile('gamer')">Profil Gamer</button>
+            <button class="btn btn-sm btn-full mb6" onclick="installProfile('dev')">Profil Dev</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">JOURNAL</div>
+          <div class="log" id="log-install" style="height:120px"></div>
+        </div>
+      </div>
+
+      <!-- ─── FRESH INSTALL ─────────────────────────────── -->
+      <div class="page" id="page-fresh-install">
+        <div class="page-header">
+          <div class="page-title">Fresh Install</div>
+          <div class="page-sub">Guide interactif étape par étape après un formatage Windows</div>
+        </div>
+        <div class="card">
+          <div id="fresh-steps">
+            <div class="fresh-step" data-step="1">
+              <div class="row mb10">
+                <div class="section-title grow">ÉTAPE 1 — DÉTECTION MACHINE</div>
+                <span class="badge badge-info">Auto</span>
+              </div>
+              <div id="fresh-machine-info" class="text-sm text-muted">Cliquez Détecter pour analyser votre machine</div>
+              <div class="btn-row"><button class="btn btn-primary btn-sm" onclick="detectMachine()">Détecter</button></div>
+            </div>
+            <div class="divider"></div>
+            <div class="fresh-step" data-step="2">
+              <div class="section-title mb10">ÉTAPE 2 — CHOISIR UN PROFIL</div>
+              <div class="row" style="gap:8px;flex-wrap:wrap">
+                <button class="btn fresh-profile-btn" data-profile="gaming"    onclick="selectFreshProfile('gaming')">Gaming</button>
+                <button class="btn fresh-profile-btn" data-profile="dev"       onclick="selectFreshProfile('dev')">Développeur</button>
+                <button class="btn fresh-profile-btn" data-profile="bureau"    onclick="selectFreshProfile('bureau')">Bureautique</button>
+                <button class="btn fresh-profile-btn" data-profile="streaming" onclick="selectFreshProfile('streaming')">Streaming</button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="fresh-step" data-step="3">
+              <div class="section-title mb10">ÉTAPE 3 — FONCTIONNALITÉS WINDOWS</div>
+              <div id="fresh-features" class="text-muted text-sm">Sélectionnez un profil à l'étape 2</div>
+            </div>
+            <div class="divider"></div>
+            <div class="fresh-step" data-step="4">
+              <div class="section-title mb10">ÉTAPE 4 — RUNTIMES</div>
+              <div id="fresh-runtimes" class="text-muted text-sm">Sélectionnez un profil à l'étape 2</div>
+            </div>
+            <div class="divider"></div>
+            <div class="fresh-step" data-step="5">
+              <div class="section-title mb10">ÉTAPE 5 — APPLICATIONS</div>
+              <div id="fresh-apps" class="text-muted text-sm">Sélectionnez un profil à l'étape 2</div>
+            </div>
+            <div class="divider"></div>
+            <div class="fresh-step" data-step="6">
+              <div class="section-title mb10">ÉTAPE 6 — TWEAKS RECOMMANDÉS</div>
+              <div id="fresh-tweaks" class="text-muted text-sm">Sélectionnez un profil à l'étape 2</div>
+            </div>
+            <div class="divider"></div>
+            <div class="fresh-step" data-step="7">
+              <div class="section-title mb10">ÉTAPE 7 — APPLIQUER TOUT</div>
+              <button class="btn btn-primary" id="btn-fresh-apply" onclick="applyFreshInstall()" disabled style="font-weight:600">
+                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                APPLIQUER TOUT
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card mt10">
+          <div class="section-title">PROGRESSION</div>
+          <div class="pb"><div class="pb-fill" id="fresh-progress" style="width:0%"></div></div>
+          <div class="log" id="log-fresh" style="height:100px;margin-top:8px"></div>
+        </div>
+      </div>
+
+      <!-- ─── SMART ─────────────────────────────────────── -->
+      <div class="page" id="page-smart">
+        <div class="page-header">
+          <div class="page-title">SMART & Disques</div>
+          <div class="page-sub">Santé, température et statistiques de vos disques</div>
+        </div>
+        <div class="row mb12">
+          <button class="btn btn-primary" onclick="loadSmart()">
+            <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+            Analyser les disques
+          </button>
+        </div>
+        <div id="smart-disks">
+          <div class="empty-state">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <p>Cliquez sur Analyser pour lire les données SMART</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── BACKUP & RESTORE ──────────────────────────── -->
+      <div class="page" id="page-backup">
+        <div class="page-header">
+          <div class="page-title">Backup & Restore</div>
+          <div class="page-sub">Historique des tweaks appliqués avec rollback</div>
+        </div>
+        <div class="card mb12">
+          <div class="row mb10">
+            <div class="section-title grow">HISTORIQUE DES TWEAKS</div>
+            <button class="btn btn-sm" onclick="loadBackupHistory()">
+              <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              Charger
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="rollbackAll()">Rollback tout</button>
+          </div>
+          <div class="item-list" id="backup-list" style="max-height:350px">
+            <div class="empty-state"><p>Aucun tweak enregistré — appliquez des tweaks Gaming pour les voir ici</p></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">EXPORT / IMPORT</div>
+            <button class="btn btn-sm btn-full mb6" onclick="exportProfile()">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exporter profil tweaks (JSON)
+            </button>
+            <button class="btn btn-sm btn-full" onclick="importProfile()">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Importer profil tweaks (JSON)
+            </button>
+          </div>
+          <div class="card">
+            <div class="section-title">JOURNAL</div>
+            <div class="log" id="log-backup" style="height:100px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── PARAMÈTRES ────────────────────────────────── -->
+      <div class="page card-stagger" id="page-settings">
+        <div class="page-header">
+          <div class="page-title">Paramètres</div>
+          <div class="page-sub">Personnalisez Swiss ToolsBox</div>
+        </div>
+        <div class="grid-2 card-stagger">
+          <div class="card">
+            <div class="section-title">APPARENCE</div>
+            <div class="row mb10" style="justify-content:space-between">
+              <span class="text-sm">Langue</span>
+              <select class="inp" id="settings-lang" style="width:140px" onchange="changeLang(this.value)">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+              </select>
+            </div>
+            <div class="row mb10" style="justify-content:space-between">
+              <span class="text-sm">Thème</span>
+              <div class="row" style="gap:6px">
+                <button class="btn btn-sm" onclick="setTheme('dark')">
+                  <svg class="btn-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                  Sombre
+                </button>
+                <button class="btn btn-sm" onclick="setTheme('light')">
+                  <svg class="btn-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                  Clair
+                </button>
+              </div>
+            </div>
+            <div class="row" style="justify-content:space-between">
+              <span class="text-sm">Profil machine</span>
+              <select class="inp" id="settings-profile" style="width:140px" onchange="api.config.set('profile',this.value)">
+                <option value="gaming">Gaming</option>
+                <option value="dev">Développeur</option>
+                <option value="bureau">Bureautique</option>
+                <option value="streaming">Streaming</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">GAMING</div>
+            <div class="row" style="justify-content:space-between">
+              <span class="text-sm">Mode par défaut</span>
+              <div class="row" style="gap:6px">
+                <button class="btn btn-sm gamemode-btn" data-mode="safe"     onclick="setGameMode('safe')">Safe</button>
+                <button class="btn btn-sm gamemode-btn" data-mode="balanced" onclick="setGameMode('balanced')">Balanced</button>
+                <button class="btn btn-danger btn-sm gamemode-btn" data-mode="extreme" onclick="setGameMode('extreme')">Extreme</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">DONNÉES</div>
+            <button class="btn btn-sm btn-full mb6" onclick="api.config.set('lastSeenVersion','0')">Réinitialiser les préférences</button>
+            <button class="btn btn-sm btn-full mb6" onclick="exportLogs()">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exporter les logs (ZIP)
+            </button>
+            <button class="btn btn-danger btn-sm btn-full" onclick="resetSettings()">Réinitialiser tout</button>
+          </div>
+          <div class="card">
+            <div class="section-title">À PROPOS</div>
+            <div class="text-sm mb6">Swiss ToolsBox <span id="settings-version">v1.0.0</span></div>
+            <div class="text-dim text-xs mb10">Windows System Manager — MIT License</div>
+            <button class="btn btn-sm btn-full mb6" onclick="showChangelog('1.0.0')">Voir le changelog</button>
+            <button class="btn btn-sm btn-full mb6" onclick="api.shell.url('https://github.com/SwissToolsBox/SwissToolsBox')">
+              <svg class="btn-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              GitHub
+            </button>
+            <button class="btn btn-danger btn-sm btn-full" onclick="reportBug()">Signaler un bug</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /app -->
+</div><!-- /root -->
+
+<!-- NOTIFICATIONS -->
+<div id="notifications"></div>
+
+<!-- ROLLBACK TOAST -->
+<div id="rollback-toast">
+  <div class="rollback-circle">
+    <svg viewBox="0 0 36 36" width="36" height="36">
+      <circle class="circle-bg"   cx="18" cy="18" r="16"/>
+      <circle class="circle-fill" cx="18" cy="18" r="16" stroke-dasharray="100" stroke-dashoffset="0"/>
+    </svg>
+  </div>
+  <div>
+    <div class="rollback-msg">Tweak appliqué</div>
+    <div class="rollback-sub">Cliquez pour annuler</div>
+  </div>
+  <button class="btn btn-sm" id="rollback-btn">Annuler</button>
+</div>
+
+<!-- SEARCH -->
+<div id="search-overlay"></div>
+<div id="search-modal">
+  <div class="search-input-wrap">
+    <svg class="search-input-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="search-input" placeholder="Rechercher une fonctionnalité..." autocomplete="off" spellcheck="false">
+    <span class="search-kbd">Échap</span>
+  </div>
+  <div class="search-results" id="search-results"></div>
+</div>
+
+<!-- TOOLTIP -->
+<div id="tooltip-wrap" class="tooltip-wrap">
+  <div class="tooltip-box" id="tooltip-box"></div>
+</div>
+
+<!-- CHANGELOG -->
+<div id="changelog-overlay">
+  <div id="changelog-modal">
+    <div class="changelog-header">
+      <div class="changelog-ver" id="changelog-ver">v1.0.0</div>
+      <div class="changelog-title" id="changelog-title">Nouveautés</div>
+    </div>
+    <div class="changelog-items" id="changelog-items"></div>
+    <div class="changelog-footer">
+      <button class="btn btn-ghost btn-sm" onclick="api.shell.url('https://github.com/SwissToolsBox/SwissToolsBox/blob/main/CHANGELOG.md')">Changelog complet</button>
+      <button class="btn btn-primary btn-sm" id="changelog-close">Continuer</button>
+    </div>
+  </div>
+</div>
+
+<!-- NET TAB STYLES -->
+<style>
+.net-tab { display: none; }
+.net-tab.active { display: block; animation: page-in 0.2s ease-out; }
+.net-tab-btn.active { background: var(--accent-10); color: var(--accent); border-bottom: 2px solid var(--accent); border-radius: 6px 6px 0 0; }
+.fresh-profile-btn.active { background: var(--accent-10); color: var(--accent); border-color: var(--accent); }
+</style>
+
+<script src="renderer.js"></script>
+</body>
+</html>

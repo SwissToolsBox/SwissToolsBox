@@ -1,0 +1,139 @@
+/* ── PAGE ───────────────────────────────────────────────── */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── SHIMMER ────────────────────────────────────────────── */
+@keyframes shimmer {
+  from { left: -100%; }
+  to   { left: 100%;  }
+}
+
+/* ── SKELETON ───────────────────────────────────────────── */
+@keyframes skeleton-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--border-1) 25%,
+    var(--border-2) 50%,
+    var(--border-1) 75%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: skeleton-shimmer 1.5s infinite;
+}
+
+/* ── PULSE DOT ──────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.3; }
+}
+
+/* ── LOGO ───────────────────────────────────────────────── */
+@keyframes logo-breathe {
+  0%, 100% { transform: rotate(0deg);    }
+  30%       { transform: rotate(0.3deg); }
+  70%       { transform: rotate(-0.3deg);}
+}
+@keyframes logo-spin-hover {
+  to { transform: rotate(15deg); }
+}
+
+/* ── RIPPLE ─────────────────────────────────────────────── */
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ── NOTIF ──────────────────────────────────────────────── */
+@keyframes notif-in {
+  from { transform: translateX(120%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes notif-out {
+  from { transform: translateX(0);    opacity: 1; }
+  to   { transform: translateX(120%); opacity: 0; }
+}
+@keyframes notif-bar {
+  from { width: 100%; }
+  to   { width: 0%;   }
+}
+
+/* ── CHANGELOG ITEM ─────────────────────────────────────── */
+@keyframes changelog-item-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+/* ── SPIN ───────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin { animation: spin 0.7s linear infinite; }
+
+/* ── SPLASH ─────────────────────────────────────────────── */
+@keyframes splash-logo-in {
+  from { transform: scale(0.3) rotate(-15deg); opacity: 0; }
+  to   { transform: scale(1)   rotate(0deg);   opacity: 1; }
+}
+@keyframes splash-pulse {
+  0%,100% { transform: scale(1);    }
+  50%      { transform: scale(1.05); }
+}
+@keyframes splash-text-in {
+  from { transform: translateY(14px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes splash-bar-fill {
+  from { width: 0%;   }
+  to   { width: 100%; }
+}
+@keyframes splash-out {
+  from { transform: scale(1);   opacity: 1; }
+  to   { transform: scale(1.05);opacity: 0; }
+}
+
+/* ── CONFETTI ───────────────────────────────────────────── */
+@keyframes confetti-fall {
+  0%   { transform: translateY(0)   rotate(0deg);   opacity: 1;   }
+  100% { transform: translateY(80px) rotate(360deg); opacity: 0;  }
+}
+.confetti-piece {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 2px;
+  animation: confetti-fall 1.2s ease-in forwards;
+}
+
+/* ── COUNT UP ───────────────────────────────────────────── */
+.count-up { transition: none; }
+
+/* ── FADE IN ────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.fade-in { animation: fade-in 0.3s ease-out; }
+
+/* ── CARD STAGGER ───────────────────────────────────────── */
+.card-stagger > * {
+  animation: page-in 0.3s ease-out both;
+}
+.card-stagger > *:nth-child(1) { animation-delay: 0ms;  }
+.card-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.card-stagger > *:nth-child(3) { animation-delay: 120ms;}
+.card-stagger > *:nth-child(4) { animation-delay: 180ms;}
+.card-stagger > *:nth-child(5) { animation-delay: 240ms;}
+.card-stagger > *:nth-child(6) { animation-delay: 300ms;}
+
+/* ── TRANSITIONS COULEURS ───────────────────────────────── */
+*, *::before, *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color     0.3s ease,
+    color            0.15s ease;
+}
+/* Exclure les animations spécifiques */
+.pb-fill, .health-bar-fill, canvas,
+.notif, .rollback-toast, .splash-logo { transition: none; }

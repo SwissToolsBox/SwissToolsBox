@@ -1,0 +1,71 @@
+{
+  "name": "swiss-toolsbox",
+  "version": "1.0.0",
+  "description": "Windows system management toolbox",
+  "main": "src/main.js",
+  "author": "Swiss ToolsBox",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "electron-log": "^5.1.2",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.1.8",
+    "systeminformation": "^5.22.6"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.swisstoolsbox.app",
+    "productName": "Swiss ToolsBox",
+    "copyright": "Copyright 2026 Swiss ToolsBox",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "ps/**/*",
+      "splash.html",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "ps",
+        "to": "ps"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "src/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Swiss ToolsBox"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "SwissToolsBox",
+      "repo": "SwissToolsBox",
+      "releaseType": "release"
+    }
+  }
+}

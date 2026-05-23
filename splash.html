@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Swiss ToolsBox</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 560px; height: 680px;
+  overflow: hidden;
+  background: #0F1117;
+  font-family: 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  color: #F1F5F9;
+}
+
+/* ── ÉCRANS ─────────────────────────────────────────────── */
+.screen {
+  display: none;
+  width: 100%; height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.screen.active { display: flex; animation: fadein .3s ease; }
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── SPLASH ANIMATION ───────────────────────────────────── */
+#screen-splash { background: #0F1117; }
+.logo-wrap {
+  margin-bottom: 20px;
+  animation: logo-in .6s cubic-bezier(.34,1.56,.64,1) .2s both;
+}
+@keyframes logo-in {
+  from { opacity: 0; transform: scale(.3) rotate(-15deg); }
+  to   { opacity: 1; transform: scale(1)  rotate(0deg);   }
+}
+.logo-svg { width: 80px; height: 80px; }
+.text-row { display: flex; align-items: center; margin-bottom: 8px; }
+.t-swiss    { font-size:28px; font-weight:700; color:#F1F5F9; letter-spacing:.08em; opacity:0; animation: txtin .4s ease-out 1.0s forwards; }
+.t-toolsbox { font-size:28px; font-weight:700; color:#3B82F6; letter-spacing:.08em; margin-left:10px; opacity:0; animation: txtin .4s ease-out 1.1s forwards; }
+@keyframes txtin {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+.tagline {
+  font-size:12px; color:#475569; letter-spacing:.04em;
+  opacity:0; animation: txtin .4s ease-out 1.5s forwards; margin-bottom:24px;
+}
+.bar-wrap {
+  width:160px; height:2px; background:rgba(255,255,255,.07);
+  border-radius:2px; overflow:hidden;
+  opacity:0; animation: fadein2 .3s ease-out 1.8s forwards;
+}
+.bar-fill {
+  height:100%; background:#3B82F6; border-radius:2px;
+  width:0%; animation: barfill .7s ease-out 1.9s forwards;
+}
+@keyframes fadein2 { to { opacity:1; } }
+@keyframes barfill  { to { width:100%; } }
+
+/* ── ÉTAPES COMMUNES ────────────────────────────────────── */
+#screen-lang,#screen-theme,#screen-profile,#screen-disclaimer {
+  background: #0F1117; gap: 0;
+}
+.step-logo { display:flex; align-items:center; gap:10px; margin-bottom:28px; }
+.step-logo-icon { width:28px; height:28px; }
+.step-logo-name { font-size:13px; font-weight:600; letter-spacing:.04em; }
+.step-logo-name span { color:#3B82F6; }
+
+.step-progress { display:flex; gap:6px; margin-bottom:28px; }
+.step-dot { width:6px; height:6px; border-radius:3px; background:#1E293B; transition:all .3s; }
+.step-dot.active { width:20px; background:#3B82F6; }
+.step-dot.done   { background:#10B981; }
+
+.step-title { font-size:21px; font-weight:600; margin-bottom:6px; }
+.step-sub   { font-size:13px; color:#64748B; margin-bottom:24px; }
+
+/* ── GRILLE OPTIONS ─────────────────────────────────────── */
+.options-grid { display:grid; gap:10px; width:100%; max-width:460px; }
+.col2 { grid-template-columns:1fr 1fr; }
+.col3 { grid-template-columns:1fr 1fr 1fr; }
+
+.option-btn {
+  padding:14px 12px; border-radius:10px;
+  border:1px solid #1E293B; background:#1E293B;
+  color:#94A3B8; cursor:pointer; text-align:left;
+  transition:all .15s; font-family:inherit;
+}
+.option-btn:hover  { border-color:#3B82F6; color:#F1F5F9; background:#172554; }
+.option-btn.selected { border-color:#3B82F6; background:#172554; color:#F1F5F9; }
+.option-btn .opt-icon  { font-size:20px; margin-bottom:6px; display:block; }
+.option-btn .opt-label { font-size:13px; font-weight:600; display:block; }
+.option-btn .opt-desc  { font-size:11px; color:#64748B; margin-top:2px; display:block; }
+.option-btn.selected .opt-desc { color:#93C5FD; }
+
+/* ── DISCLAIMER ─────────────────────────────────────────── */
+.disc-box {
+  background:#1E293B; border:1px solid #334155;
+  border-radius:12px; padding:18px 20px;
+  max-width:500px; width:100%; margin-bottom:16px;
+}
+.disc-warn { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.disc-warn svg { flex-shrink:0; }
+.disc-warn span { font-size:15px; font-weight:600; }
+.disc-body { font-size:12px; color:#94A3B8; line-height:1.8; }
+.disc-note { font-size:11px; color:#475569; margin-top:8px; }
+
+.check-row {
+  display:flex; align-items:flex-start; gap:10px;
+  cursor:pointer; margin-bottom:10px; max-width:500px; width:100%;
+}
+.check-row input { width:16px; height:16px; margin-top:2px; flex-shrink:0; accent-color:#3B82F6; cursor:pointer; }
+.check-row label { font-size:12px; color:#CBD5E1; cursor:pointer; line-height:1.5; }
+
+/* ── NAVIGATION BOUTONS ─────────────────────────────────── */
+.step-nav { display:flex; gap:10px; margin-top:20px; }
+.btn-next {
+  padding:10px 28px; border-radius:8px;
+  background:#2563EB; color:#fff; border:none;
+  font-size:13px; font-weight:600; cursor:pointer;
+  transition:background .15s; font-family:inherit;
+}
+.btn-next:hover { background:#1D4ED8; }
+.btn-next:disabled { opacity:.4; cursor:not-allowed; }
+.btn-back {
+  padding:10px 20px; border-radius:8px;
+  background:transparent; color:#64748B;
+  border:1px solid #1E293B; font-size:13px;
+  cursor:pointer; transition:all .15s; font-family:inherit;
+}
+.btn-back:hover { color:#F1F5F9; border-color:#334155; }
+</style>
+</head>
+<body>
+
+<!-- ▓▓ ÉCRAN 1 : ANIMATION ▓▓ -->
+<div class="screen active" id="screen-splash">
+  <div class="logo-wrap">
+    <svg class="logo-svg" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="40" r="38" fill="#3B82F6"/>
+      <rect x="16" y="30" width="48" height="20" rx="3" fill="#0F1117"/>
+      <rect x="30" y="16" width="20" height="48" rx="3" fill="#0F1117"/>
+    </svg>
+  </div>
+  <div class="text-row">
+    <span class="t-swiss">Swiss</span>
+    <span class="t-toolsbox">ToolsBox</span>
+  </div>
+  <div class="tagline">Windows System Manager</div>
+  <div class="bar-wrap"><div class="bar-fill"></div></div>
+</div>
+
+<!-- ▓▓ ÉCRAN 2 : LANGUE ▓▓ -->
+<div class="screen" id="screen-lang">
+  <div class="step-logo">
+    <svg class="step-logo-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" fill="#3B82F6"/>
+      <rect x="6" y="12" width="20" height="8" rx="1.5" fill="#0F1117"/>
+      <rect x="12" y="6" width="8" height="20" rx="1.5" fill="#0F1117"/>
+    </svg>
+    <div class="step-logo-name">SWISS <span>TOOLSBOX</span></div>
+  </div>
+  <div class="step-progress">
+    <div class="step-dot active"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+  </div>
+  <div class="step-title" id="lang-title">Choisissez votre langue</div>
+  <div class="step-sub"   id="lang-sub">Modifiable à tout moment dans les paramètres</div>
+  <div class="options-grid col3">
+    <button class="option-btn selected" onclick="selectLang('fr',this)">
+      <span class="opt-icon">🇫🇷</span>
+      <span class="opt-label">Français</span>
+      <span class="opt-desc">Interface en français</span>
+    </button>
+    <button class="option-btn" onclick="selectLang('en',this)">
+      <span class="opt-icon">🇬🇧</span>
+      <span class="opt-label">English</span>
+      <span class="opt-desc">English interface</span>
+    </button>
+    <button class="option-btn" onclick="selectLang('es',this)">
+      <span class="opt-icon">🇪🇸</span>
+      <span class="opt-label">Español</span>
+      <span class="opt-desc">Interfaz en español</span>
+    </button>
+  </div>
+  <div class="step-nav">
+    <button class="btn-next" id="btn-lang-next" onclick="goStep('theme')">Suivant →</button>
+  </div>
+</div>
+
+<!-- ▓▓ ÉCRAN 3 : THÈME ▓▓ -->
+<div class="screen" id="screen-theme">
+  <div class="step-logo">
+    <svg class="step-logo-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" fill="#3B82F6"/>
+      <rect x="6" y="12" width="20" height="8" rx="1.5" fill="#0F1117"/>
+      <rect x="12" y="6" width="8" height="20" rx="1.5" fill="#0F1117"/>
+    </svg>
+    <div class="step-logo-name">SWISS <span>TOOLSBOX</span></div>
+  </div>
+  <div class="step-progress">
+    <div class="step-dot done"></div>
+    <div class="step-dot active"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+  </div>
+  <div class="step-title" id="theme-title">Choisissez votre thème</div>
+  <div class="step-sub"   id="theme-sub">Modifiable à tout moment depuis la barre de titre</div>
+  <div class="options-grid col2" style="max-width:340px">
+    <button class="option-btn selected" onclick="selectTheme('dark',this)">
+      <span class="opt-icon">🌙</span>
+      <span class="opt-label" id="tlabel-dark">Sombre</span>
+      <span class="opt-desc"  id="tdesc-dark">Fond noir, repose les yeux</span>
+    </button>
+    <button class="option-btn" onclick="selectTheme('light',this)">
+      <span class="opt-icon">☀️</span>
+      <span class="opt-label" id="tlabel-light">Clair</span>
+      <span class="opt-desc"  id="tdesc-light">Fond blanc, lumineux</span>
+    </button>
+  </div>
+  <div class="step-nav">
+    <button class="btn-back" id="btn-theme-back" onclick="goStep('lang')">← Retour</button>
+    <button class="btn-next" id="btn-theme-next" onclick="goStep('profile')">Suivant →</button>
+  </div>
+</div>
+
+<!-- ▓▓ ÉCRAN 4 : PROFIL (multi-select) ▓▓ -->
+<div class="screen" id="screen-profile">
+  <div class="step-logo">
+    <svg class="step-logo-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" fill="#3B82F6"/>
+      <rect x="6" y="12" width="20" height="8" rx="1.5" fill="#0F1117"/>
+      <rect x="12" y="6" width="8" height="20" rx="1.5" fill="#0F1117"/>
+    </svg>
+    <div class="step-logo-name">SWISS <span>TOOLSBOX</span></div>
+  </div>
+  <div class="step-progress">
+    <div class="step-dot done"></div>
+    <div class="step-dot done"></div>
+    <div class="step-dot active"></div>
+    <div class="step-dot"></div>
+  </div>
+  <div class="step-title" id="profile-title">Quel est votre profil ?</div>
+  <div class="step-sub"   id="profile-sub">Sélectionnez un ou plusieurs profils</div>
+  <div class="options-grid col2">
+    <button class="option-btn selected" data-profile="gaming" onclick="toggleProfile('gaming',this)">
+      <span class="opt-icon">🎮</span>
+      <span class="opt-label" id="plabel-gaming">Gaming</span>
+      <span class="opt-desc"  id="pdesc-gaming">Optimisations FPS et latence</span>
+    </button>
+    <button class="option-btn" data-profile="dev" onclick="toggleProfile('dev',this)">
+      <span class="opt-icon">💻</span>
+      <span class="opt-label" id="plabel-dev">Développeur</span>
+      <span class="opt-desc"  id="pdesc-dev">Outils et runtimes dev</span>
+    </button>
+    <button class="option-btn" data-profile="bureau" onclick="toggleProfile('bureau',this)">
+      <span class="opt-icon">🖥️</span>
+      <span class="opt-label" id="plabel-bureau">Bureautique</span>
+      <span class="opt-desc"  id="pdesc-bureau">Usage quotidien</span>
+    </button>
+    <button class="option-btn" data-profile="streaming" onclick="toggleProfile('streaming',this)">
+      <span class="opt-icon">📡</span>
+      <span class="opt-label" id="plabel-streaming">Streaming</span>
+      <span class="opt-desc"  id="pdesc-streaming">OBS, capture, diffusion</span>
+    </button>
+    <button class="option-btn" data-profile="all" onclick="toggleProfile('all',this)" style="grid-column:1/-1">
+      <span class="opt-icon">⭐</span>
+      <span class="opt-label" id="plabel-all">Tous les profils</span>
+      <span class="opt-desc"  id="pdesc-all">Activer toutes les recommandations</span>
+    </button>
+  </div>
+  <div class="step-nav">
+    <button class="btn-back" id="btn-profile-back" onclick="goStep('theme')">← Retour</button>
+    <button class="btn-next" id="btn-profile-next" onclick="goStep('disclaimer')">Suivant →</button>
+  </div>
+</div>
+
+<!-- ▓▓ ÉCRAN 5 : DISCLAIMER ▓▓ -->
+<div class="screen" id="screen-disclaimer">
+  <div class="step-logo">
+    <svg class="step-logo-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" fill="#3B82F6"/>
+      <rect x="6" y="12" width="20" height="8" rx="1.5" fill="#0F1117"/>
+      <rect x="12" y="6" width="8" height="20" rx="1.5" fill="#0F1117"/>
+    </svg>
+    <div class="step-logo-name">SWISS <span>TOOLSBOX</span></div>
+  </div>
+  <div class="step-progress">
+    <div class="step-dot done"></div>
+    <div class="step-dot done"></div>
+    <div class="step-dot done"></div>
+    <div class="step-dot active"></div>
+  </div>
+  <div class="disc-box">
+    <div class="disc-warn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span id="disc-title">Avertissement important</span>
+    </div>
+    <div class="disc-body" id="disc-body">
+      Swiss ToolsBox est un outil de gestion système avancé. Certaines fonctionnalités modifient
+      des paramètres Windows, suppriment des fichiers ou désinstallent des applications.<br><br>
+      Toute utilisation est sous votre entière responsabilité. Swiss ToolsBox et ses développeurs
+      ne pourront être tenus responsables des dommages directs ou indirects causés par une
+      mauvaise manipulation ou un usage inapproprié de l'outil.
+    </div>
+    <div class="disc-note" id="disc-note">
+      Avant toute opération sensible, créez un point de restauration système.
+    </div>
+  </div>
+  <label class="check-row">
+    <input type="checkbox" id="cb-accept" onchange="toggleAccept()">
+    <label for="cb-accept" id="disc-check">J'ai lu et j'accepte — j'utilise cet outil sous ma seule responsabilité</label>
+  </label>
+  <label class="check-row">
+    <input type="checkbox" id="cb-skip">
+    <label for="cb-skip" id="disc-skip">Ne plus afficher à chaque démarrage</label>
+  </label>
+  <div class="step-nav">
+    <button class="btn-back" id="btn-disc-back" onclick="goStep('profile')">← Retour</button>
+    <button class="btn-next" id="btn-start" onclick="startApp()" disabled>Démarrer Swiss ToolsBox</button>
+  </div>
+</div>
+
+<script>
+// ── TRADUCTIONS SPLASH ────────────────────────────────────────
+const TX = {
+  fr: {
+    lang_title:'Choisissez votre langue',      lang_sub:'Modifiable à tout moment dans les paramètres',
+    theme_title:'Choisissez votre thème',      theme_sub:'Modifiable à tout moment depuis la barre de titre',
+    tdark:'Sombre', tdark_d:'Fond noir, repose les yeux',
+    tlight:'Clair', tlight_d:'Fond blanc, lumineux',
+    profile_title:'Quel est votre profil ?',   profile_sub:'Sélectionnez un ou plusieurs profils',
+    p_gaming:'Gaming',       p_gaming_d:'Optimisations FPS et latence',
+    p_dev:'Développeur',     p_dev_d:'Outils et runtimes dev',
+    p_bureau:'Bureautique',  p_bureau_d:'Usage quotidien',
+    p_streaming:'Streaming', p_streaming_d:'OBS, capture, diffusion',
+    p_all:'Tous les profils',p_all_d:'Activer toutes les recommandations',
+    disc_title:'Avertissement important',
+    disc_body:'Swiss ToolsBox est un outil de gestion système avancé. Certaines fonctionnalités modifient des paramètres Windows, suppriment des fichiers ou désinstallent des applications.<br><br>Toute utilisation est sous votre entière responsabilité. Swiss ToolsBox et ses développeurs ne pourront être tenus responsables des dommages directs ou indirects causés par une mauvaise manipulation ou un usage inapproprié de l\'outil.',
+    disc_note:'Avant toute opération sensible, créez un point de restauration système.',
+    disc_check:'J\'ai lu et j\'accepte — j\'utilise cet outil sous ma seule responsabilité',
+    disc_skip:'Ne plus afficher à chaque démarrage',
+    btn_next:'Suivant →', btn_back:'← Retour', btn_start:'Démarrer Swiss ToolsBox'
+  },
+  en: {
+    lang_title:'Choose your language',         lang_sub:'Can be changed at any time in settings',
+    theme_title:'Choose your theme',           theme_sub:'Can be changed at any time from the title bar',
+    tdark:'Dark',  tdark_d:'Black background, easy on the eyes',
+    tlight:'Light',tlight_d:'White background, bright',
+    profile_title:'What is your profile?',     profile_sub:'Select one or more profiles',
+    p_gaming:'Gaming',       p_gaming_d:'FPS and latency optimizations',
+    p_dev:'Developer',       p_dev_d:'Dev tools and runtimes',
+    p_bureau:'Office',       p_bureau_d:'Daily use',
+    p_streaming:'Streaming', p_streaming_d:'OBS, capture, broadcast',
+    p_all:'All profiles',    p_all_d:'Enable all recommendations',
+    disc_title:'Important warning',
+    disc_body:'Swiss ToolsBox is an advanced system management tool. Some features modify Windows settings, delete files or uninstall applications.<br><br>Any use is entirely at your own risk. Swiss ToolsBox and its developers cannot be held responsible for any direct or indirect damage caused by misuse or inappropriate use of the tool.',
+    disc_note:'Before any sensitive operation, create a system restore point.',
+    disc_check:'I have read and accept — I use this tool at my own risk',
+    disc_skip:'Do not show again at startup',
+    btn_next:'Next →', btn_back:'← Back', btn_start:'Launch Swiss ToolsBox'
+  },
+  es: {
+    lang_title:'Elige tu idioma',              lang_sub:'Se puede cambiar en cualquier momento en los ajustes',
+    theme_title:'Elige tu tema',               theme_sub:'Se puede cambiar en cualquier momento desde la barra de título',
+    tdark:'Oscuro', tdark_d:'Fondo negro, descansa la vista',
+    tlight:'Claro', tlight_d:'Fondo blanco, luminoso',
+    profile_title:'¿Cuál es tu perfil?',       profile_sub:'Selecciona uno o varios perfiles',
+    p_gaming:'Gaming',       p_gaming_d:'Optimizaciones de FPS y latencia',
+    p_dev:'Desarrollador',   p_dev_d:'Herramientas y runtimes dev',
+    p_bureau:'Oficina',      p_bureau_d:'Uso diario',
+    p_streaming:'Streaming', p_streaming_d:'OBS, captura, transmisión',
+    p_all:'Todos los perfiles', p_all_d:'Activar todas las recomendaciones',
+    disc_title:'Aviso importante',
+    disc_body:'Swiss ToolsBox es una herramienta avanzada de gestión del sistema. Algunas funciones modifican la configuración de Windows, eliminan archivos o desinstalan aplicaciones.<br><br>Cualquier uso es bajo tu entera responsabilidad. Swiss ToolsBox y sus desarrolladores no podrán ser considerados responsables de daños directos o indirectos causados por un mal uso o uso inapropiado de la herramienta.',
+    disc_note:'Antes de cualquier operación sensible, crea un punto de restauración del sistema.',
+    disc_check:'He leído y acepto — uso esta herramienta bajo mi propia responsabilidad',
+    disc_skip:'No volver a mostrar al iniciar',
+    btn_next:'Siguiente →', btn_back:'← Atrás', btn_start:'Iniciar Swiss ToolsBox'
+  }
+}
+
+// ── ÉTAT ─────────────────────────────────────────────────────
+const cfg = { lang:'fr', theme:'dark', profiles:['gaming'] }
+
+// ── NAVIGATION ───────────────────────────────────────────────
+function goStep(step) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'))
+  document.getElementById('screen-' + step).classList.add('active')
+}
+
+// ── LANGUE ───────────────────────────────────────────────────
+function selectLang(val, btn) {
+  cfg.lang = val
+  btn.closest('.options-grid').querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'))
+  btn.classList.add('selected')
+  applyTX(val)
+}
+
+function applyTX(lang) {
+  const t = TX[lang] || TX.fr
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v }
+
+  set('lang-title',    t.lang_title);   set('lang-sub',      t.lang_sub)
+  set('theme-title',   t.theme_title);  set('theme-sub',     t.theme_sub)
+  set('tlabel-dark',   t.tdark);        set('tdesc-dark',    t.tdark_d)
+  set('tlabel-light',  t.tlight);       set('tdesc-light',   t.tlight_d)
+  set('profile-title', t.profile_title);set('profile-sub',   t.profile_sub)
+  set('plabel-gaming', t.p_gaming);     set('pdesc-gaming',  t.p_gaming_d)
+  set('plabel-dev',    t.p_dev);        set('pdesc-dev',     t.p_dev_d)
+  set('plabel-bureau', t.p_bureau);     set('pdesc-bureau',  t.p_bureau_d)
+  set('plabel-streaming',t.p_streaming);set('pdesc-streaming',t.p_streaming_d)
+  set('plabel-all',    t.p_all);        set('pdesc-all',     t.p_all_d)
+  set('disc-title',    t.disc_title);   set('disc-body',     t.disc_body)
+  set('disc-note',     t.disc_note);    set('disc-check',    t.disc_check)
+  set('disc-skip',     t.disc_skip)
+
+  set('btn-lang-next',    t.btn_next)
+  set('btn-theme-back',   t.btn_back);  set('btn-theme-next',   t.btn_next)
+  set('btn-profile-back', t.btn_back);  set('btn-profile-next', t.btn_next)
+  set('btn-disc-back',    t.btn_back);  set('btn-start',        t.btn_start)
+}
+
+// ── THÈME ────────────────────────────────────────────────────
+function selectTheme(val, btn) {
+  cfg.theme = val
+  btn.closest('.options-grid').querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'))
+  btn.classList.add('selected')
+}
+
+// ── PROFILS (multi-select) ────────────────────────────────────
+function toggleProfile(val, btn) {
+  const allBtns = document.querySelectorAll('#screen-profile .option-btn')
+
+  if (val === 'all') {
+    const isAllSelected = cfg.profiles.includes('all')
+    if (isAllSelected) {
+      cfg.profiles = ['gaming']
+      allBtns.forEach(b => b.classList.remove('selected'))
+      document.querySelector('[data-profile="gaming"]').classList.add('selected')
+    } else {
+      cfg.profiles = ['all']
+      allBtns.forEach(b => b.classList.remove('selected'))
+      btn.classList.add('selected')
+    }
+    return
+  }
+
+  // Si "all" était actif, on le retire
+  if (cfg.profiles.includes('all')) {
+    cfg.profiles = []
+    allBtns.forEach(b => b.classList.remove('selected'))
+  }
+
+  const idx = cfg.profiles.indexOf(val)
+  if (idx >= 0) {
+    if (cfg.profiles.length > 1) {
+      cfg.profiles.splice(idx, 1)
+      btn.classList.remove('selected')
+    }
+    // si dernier profil, on ne déselectionne pas
+  } else {
+    cfg.profiles.push(val)
+    btn.classList.add('selected')
+  }
+}
+
+// ── DISCLAIMER ───────────────────────────────────────────────
+function toggleAccept() {
+  document.getElementById('btn-start').disabled = !document.getElementById('cb-accept').checked
+}
+
+// ── LANCEMENT ────────────────────────────────────────────────
+function startApp() {
+  const skip    = document.getElementById('cb-skip').checked
+  const profile = cfg.profiles.includes('all') ? 'all' : cfg.profiles.join(',')
+  window.api.splash.done(cfg.lang, cfg.theme, profile, skip)
+}
+
+// ── INIT ─────────────────────────────────────────────────────
+setTimeout(() => {
+  window.api.splash.checkFirst()
+    .then(isFirst => {
+      if (isFirst) {
+        goStep('lang')
+      } else {
+        window.api.splash.done(null, null, null, false)
+      }
+    })
+    .catch(() => goStep('lang'))
+}, 2500)
+</script>
+</body>
+</html>

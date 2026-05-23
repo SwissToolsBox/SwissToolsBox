@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build / release
+dist/
+out/
+build/
+release/
+*.nsis
+*.exe
+*.msi
+*.dmg
+*.AppImage
+
+# Electron cache
+.webpack/
+app-update.yml
+dev-app-update.yml
+
+# Logs & data
+logs/
+*.log
+data/cache/
+data/logs/
+data/backups/
+data/reports/
+
+# Environment
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Temp
+*.tmp
+*.temp
+.cache/

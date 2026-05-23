@@ -1,0 +1,1116 @@
+﻿<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Swiss ToolsBox v3.0"
+    Height="800" Width="1200"
+    MinHeight="680" MinWidth="1000"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None"
+    AllowsTransparency="False"
+    Background="#F9FAFB"
+    FontFamily="Segoe UI, sans-serif">
+
+  <Window.Resources>
+    <SolidColorBrush x:Key="Accent"     Color="#2563EB"/>
+    <SolidColorBrush x:Key="SidebarBg"  Color="#1E293B"/>
+    <SolidColorBrush x:Key="SidebarHov" Color="#334155"/>
+    <SolidColorBrush x:Key="SidebarOn"  Color="#3B82F6"/>
+    <SolidColorBrush x:Key="Border1"    Color="#E5E7EB"/>
+    <SolidColorBrush x:Key="Glass"      Color="#FFFFFF"/>
+
+    <Style x:Key="NavBtn" TargetType="Button">
+      <Setter Property="Background"     Value="Transparent"/>
+      <Setter Property="Foreground"     Value="#94A3B8"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Width"          Value="64"/>
+      <Setter Property="Height"         Value="56"/>
+      <Setter Property="Cursor"         Value="Hand"/>
+      <Setter Property="Margin"         Value="0,1"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd1" Background="Transparent" CornerRadius="8" Margin="6,2">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd1" Property="Background" Value="#334155"/>
+                <Setter Property="Foreground" Value="#E2E8F0"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="NavBtnOn" TargetType="Button" BasedOn="{StaticResource NavBtn}">
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd2" Background="#3B82F6" CornerRadius="8" Margin="6,2">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Btn" TargetType="Button">
+      <Setter Property="Foreground"      Value="#111827"/>
+      <Setter Property="FontSize"        Value="12"/>
+      <Setter Property="Padding"         Value="12,7"/>
+      <Setter Property="Cursor"          Value="Hand"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush"     Value="#E5E7EB"/>
+      <Setter Property="Background"      Value="White"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd3" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd3" Property="Background"   Value="#F9FAFB"/>
+                <Setter TargetName="bd3" Property="BorderBrush"  Value="#9CA3AF"/>
+              </Trigger>
+              <Trigger Property="IsPressed"   Value="True">
+                <Setter TargetName="bd3" Property="Background"   Value="#F3F4F6"/>
+              </Trigger>
+              <Trigger Property="IsEnabled"   Value="False">
+                <Setter TargetName="bd3" Property="Opacity"      Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="BtnDanger" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="Foreground"  Value="#DC2626"/>
+      <Setter Property="BorderBrush" Value="#FECACA"/>
+      <Setter Property="Background"  Value="#FFF5F5"/>
+    </Style>
+
+    <Style x:Key="BtnAccent" TargetType="Button">
+      <Setter Property="Foreground"      Value="White"/>
+      <Setter Property="FontSize"        Value="12"/>
+      <Setter Property="Padding"         Value="12,7"/>
+      <Setter Property="Cursor"          Value="Hand"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush"     Value="#2563EB"/>
+      <Setter Property="Background"      Value="#2563EB"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd4" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1" CornerRadius="6"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd4" Property="Background"  Value="#1D4ED8"/>
+                <Setter TargetName="bd4" Property="BorderBrush" Value="#1D4ED8"/>
+              </Trigger>
+              <Trigger Property="IsPressed"   Value="True">
+                <Setter TargetName="bd4" Property="Opacity"     Value="0.85"/>
+              </Trigger>
+              <Trigger Property="IsEnabled"   Value="False">
+                <Setter TargetName="bd4" Property="Opacity"     Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background"       Value="White"/>
+      <Setter Property="BorderBrush"      Value="#E5E7EB"/>
+      <Setter Property="BorderThickness"  Value="1"/>
+      <Setter Property="CornerRadius"     Value="10"/>
+      <Setter Property="Padding"          Value="16"/>
+      <Setter Property="Margin"           Value="0,0,0,12"/>
+    </Style>
+
+    <Style x:Key="LogRTB" TargetType="RichTextBox">
+      <Setter Property="Background"               Value="#F8FAFC"/>
+      <Setter Property="Foreground"               Value="#1E293B"/>
+      <Setter Property="FontFamily"               Value="Cascadia Code, Consolas, Courier New"/>
+      <Setter Property="FontSize"                 Value="11"/>
+      <Setter Property="BorderThickness"          Value="1"/>
+      <Setter Property="BorderBrush"              Value="#E2E8F0"/>
+      <Setter Property="Padding"                  Value="10"/>
+      <Setter Property="IsReadOnly"               Value="True"/>
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+    </Style>
+
+    <Style x:Key="Input" TargetType="TextBox">
+      <Setter Property="Background"      Value="White"/>
+      <Setter Property="Foreground"      Value="#111827"/>
+      <Setter Property="BorderBrush"     Value="#D1D5DB"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding"         Value="10,7"/>
+      <Setter Property="FontSize"        Value="12"/>
+      <Setter Property="CaretBrush"      Value="#2563EB"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ScrollViewer x:Name="PART_ContentHost"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="GlassList" TargetType="ListBox">
+      <Setter Property="Background"      Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Foreground"      Value="#374151"/>
+      <Setter Property="FontSize"        Value="11.5"/>
+    </Style>
+
+    <Style x:Key="GlassCB" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#374151"/>
+      <Setter Property="FontSize"   Value="12"/>
+      <Setter Property="Margin"     Value="0,3"/>
+    </Style>
+
+    <Style x:Key="STitle" TargetType="TextBlock">
+      <Setter Property="Foreground"  Value="#6B7280"/>
+      <Setter Property="FontSize"    Value="10"/>
+      <Setter Property="FontWeight"  Value="SemiBold"/>
+      <Setter Property="Margin"      Value="0,0,0,10"/>
+    </Style>
+
+    <Style x:Key="PageTitle" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#111827"/>
+      <Setter Property="FontSize"   Value="22"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin"     Value="0,0,0,4"/>
+    </Style>
+
+    <Style x:Key="PageSub" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#6B7280"/>
+      <Setter Property="FontSize"   Value="12"/>
+      <Setter Property="Margin"     Value="0,0,0,20"/>
+    </Style>
+
+    <Style x:Key="ValBig" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#111827"/>
+      <Setter Property="FontSize"   Value="22"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <Style x:Key="LblMuted" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#9CA3AF"/>
+      <Setter Property="FontSize"   Value="11"/>
+      <Setter Property="Margin"     Value="0,2"/>
+    </Style>
+
+    <Style TargetType="ProgressBar">
+      <Setter Property="Height"          Value="5"/>
+      <Setter Property="Background"      Value="#E5E7EB"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Foreground"      Value="#2563EB"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Border CornerRadius="3" Background="{TemplateBinding Background}">
+              <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="3"
+                      Background="{TemplateBinding Foreground}"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ComboBox">
+      <Setter Property="FontSize"        Value="12"/>
+      <Setter Property="Padding"         Value="8,6"/>
+      <Setter Property="Background"      Value="White"/>
+      <Setter Property="BorderBrush"     Value="#D1D5DB"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+  </Window.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="44"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- TITLEBAR -->
+    <Border x:Name="TitleBar" Grid.Row="0" Background="#1E293B">
+      <Grid>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+          <TextBlock Text="&#9881;" Foreground="#3B82F6" FontSize="15" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <TextBlock Text="SWISS TOOLSBOX" Foreground="#F1F5F9" FontSize="12"
+                     FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <TextBlock Text="  v3.0" Foreground="#64748B" FontSize="11" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Ellipse Width="6" Height="6" Fill="#22C55E" Margin="0,0,6,0"/>
+          <TextBlock x:Name="StatusBadge" Text="Pret" Foreground="#64748B" FontSize="11"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button x:Name="BtnMin"   Width="46" Height="44" Background="Transparent"
+                  BorderThickness="0" Foreground="#94A3B8" Content="&#8212;" FontSize="16" Cursor="Hand"/>
+          <Button x:Name="BtnClose" Width="46" Height="44" Background="Transparent"
+                  BorderThickness="0" Foreground="#94A3B8" Content="&#10005;" FontSize="13" Cursor="Hand"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- BODY -->
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="72"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- SIDEBAR -->
+      <Border Grid.Column="0" Background="#1E293B">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Margin="0,14,0,6">
+            <Border Width="38" Height="38" CornerRadius="19" Background="#3B4A6B" HorizontalAlignment="Center">
+              <TextBlock Text="STB" Foreground="#93C5FD" FontSize="10" FontWeight="Bold"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+          </Border>
+          <TextBlock DockPanel.Dock="Bottom" Text="v3.0" Foreground="#334155"
+                     FontSize="10" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+          <ScrollViewer VerticalScrollBarVisibility="Hidden">
+            <StackPanel Margin="0,4,0,0">
+              <Button x:Name="N_System"       Tag="System"       Style="{StaticResource NavBtnOn}">
+                <StackPanel><TextBlock Text="&#128187;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Systeme"    FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Button x:Name="N_Bloat"        Tag="Bloat"        Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#128465;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Apps"       FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Button x:Name="N_Network"      Tag="Network"      Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#127760;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Reseau"     FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Button x:Name="N_Clean"        Tag="Clean"        Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#129529;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Nettoyer"   FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Button x:Name="N_Security"     Tag="Security"     Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#128737;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Securite"   FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Rectangle Height="1" Fill="#334155" Margin="10,6"/>
+              <Button x:Name="N_Bench"        Tag="Bench"        Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#128200;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Bench"      FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Button x:Name="N_Gaming"       Tag="Gaming"       Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#127918;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Gaming"     FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Button x:Name="N_Drivers"      Tag="Drivers"      Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#128268;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Drivers"    FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Button x:Name="N_Repair"       Tag="Repair"       Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#128295;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Reparer"    FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Rectangle Height="1" Fill="#334155" Margin="10,6"/>
+              <Button x:Name="N_Dependencies" Tag="Dependencies" Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#128140;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Depend."   FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Button x:Name="N_Software"     Tag="Software"     Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#128230;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Logitheque" FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+              <Button x:Name="N_Install"      Tag="Install"      Style="{StaticResource NavBtn}">
+                <StackPanel><TextBlock Text="&#11015;" FontSize="18" HorizontalAlignment="Center"/>
+                <TextBlock Text="Installer"  FontSize="8" HorizontalAlignment="Center" Margin="0,1"/></StackPanel>
+              </Button>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <!-- CONTENT -->
+      <Grid x:Name="ContentArea" Grid.Column="1">
+
+        <!-- PAGE SYSTÈME -->
+        <ScrollViewer x:Name="P_System" VerticalScrollBarVisibility="Auto" Visibility="Visible">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Vue Systeme" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Informations hardware et processus en temps reel" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="PROCESSEUR" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="S_Cpu"     Text="--" Foreground="#111827" FontSize="12" TextWrapping="Wrap"/>
+                  <TextBlock x:Name="S_CpuLoad" Text="--" Foreground="#2563EB" FontSize="11" Margin="0,4,0,4"/>
+                  <ProgressBar x:Name="PB_Cpu"  Value="0" Maximum="100"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="3,0">
+                <StackPanel>
+                  <TextBlock Text="MÉMOIRE" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="S_Ram"       Text="--" Style="{StaticResource ValBig}" FontSize="18"/>
+                  <TextBlock x:Name="S_RamDetail" Text="--" Style="{StaticResource LblMuted}"/>
+                  <ProgressBar x:Name="PB_Ram" Margin="0,6,0,0" Value="0" Maximum="100"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="2" Margin="3,0">
+                <StackPanel>
+                  <TextBlock Text="SYSTÈME"  Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="S_Os"     Text="--" Foreground="#111827" FontSize="12" TextWrapping="Wrap"/>
+                  <TextBlock x:Name="S_Uptime" Text="--" Style="{StaticResource LblMuted}"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="3" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="GPU" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="S_Gpu"    Text="--" Foreground="#111827" FontSize="11" TextWrapping="Wrap"/>
+                  <TextBlock x:Name="S_GpuMem" Text="--" Style="{StaticResource LblMuted}"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="DISQUES" Style="{StaticResource STitle}"/>
+                  <ListBox x:Name="S_Disks" Style="{StaticResource GlassList}" MinHeight="80"/>
+                  <Button x:Name="RefreshSystem" Content="Rafraichir tout" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="TOP PROCESSUS" Style="{StaticResource STitle}"/>
+                  <ListBox x:Name="S_Procs" Style="{StaticResource GlassList}" MinHeight="80"/>
+                  <Button x:Name="KillProc" Content="Terminer" Style="{StaticResource BtnDanger}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <TextBlock Text="JOURNAL SYSTÈME" Style="{StaticResource STitle}"/>
+                <RichTextBox x:Name="Log_System" Style="{StaticResource LogRTB}" Height="90"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE DÉSINSTALLEUR -->
+        <ScrollViewer x:Name="P_Bloat" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Desinstalleur &amp; Bloatware" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Supprimez les apps inutiles et tweakez Windows" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="BLOATWARE UWP" Style="{StaticResource STitle}"/>
+                  <ScrollViewer Height="250" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="BloatPanel"/>
+                  </ScrollViewer>
+                  <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button x:Name="RemoveBloat"   Content="Supprimer selectionnes" Style="{StaticResource BtnDanger}" Margin="0,0,8,0"/>
+                    <Button x:Name="CheckAllBloat" Content="Tout cocher"             Style="{StaticResource Btn}"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="APPS INSTALLÉES" Style="{StaticResource STitle}"/>
+                  <TextBox x:Name="SearchApps" Style="{StaticResource Input}" Text="Rechercher..." Margin="0,0,0,8"/>
+                  <ListBox x:Name="LstApps"    Style="{StaticResource GlassList}" Height="195"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button x:Name="UninstallApp" Content="Desinstaller" Style="{StaticResource BtnDanger}" Margin="0,0,8,0"/>
+                    <Button x:Name="LoadApps"     Content="Charger"       Style="{StaticResource Btn}"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+              <StackPanel>
+                <TextBlock Text="TWEAKS SYSTÈME" Style="{StaticResource STitle}"/>
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                    <TextBlock Text="Vie privee" Foreground="#9CA3AF" FontSize="10" Margin="0,0,0,6"/>
+                    <Button x:Name="DisableTelemetry" Content="Desact. telemetrie"  Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                    <Button x:Name="DisableCortana"   Content="Desact. Cortana"     Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                    <Button x:Name="DisableAdId"      Content="Desact. pub ID"       Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="3,0">
+                    <TextBlock Text="Performance" Foreground="#9CA3AF" FontSize="10" Margin="0,0,0,6"/>
+                    <Button x:Name="EnablePerfMode"    Content="Mode Haute Perf."   Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                    <Button x:Name="DisableAnimations" Content="Desact. animations" Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                    <Button x:Name="DisableGameBar"    Content="Desact. Game Bar"   Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Margin="3,0">
+                    <TextBlock Text="OneDrive" Foreground="#9CA3AF" FontSize="10" Margin="0,0,0,6"/>
+                    <Button x:Name="StopOneDrive"    Content="Stopper OD"       Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                    <Button x:Name="RemoveOneDrive"  Content="Desinstaller OD"  Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                    <Button x:Name="RestoreOneDrive" Content="Restaurer OD"     Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="3" Margin="6,0,0,0">
+                    <TextBlock Text="Interface" Foreground="#9CA3AF" FontSize="10" Margin="0,0,0,6"/>
+                    <Button x:Name="ClassicMenu"     Content="Menu classique"    Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                    <Button x:Name="DisableWidgets"  Content="Desact. Widgets"  Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                    <Button x:Name="DisableTeamsChat" Content="Desact. Teams"   Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+              <StackPanel><TextBlock Text="JOURNAL" Style="{StaticResource STitle}"/>
+              <RichTextBox x:Name="Log_Bloat" Style="{StaticResource LogRTB}" Height="80"/></StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE RÉSEAU -->
+        <ScrollViewer x:Name="P_Network" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Outils Reseau" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="IP, DNS, ping, ports, scan, Whois et diagnostics" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="IP LOCALE" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="N_LocalIp"  Text="--" Style="{StaticResource ValBig}" FontSize="16"/>
+                  <TextBlock x:Name="N_Gateway"  Text="--" Style="{StaticResource LblMuted}"/>
+                  <TextBlock x:Name="N_Mac"      Text="--" Style="{StaticResource LblMuted}"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="3,0">
+                <StackPanel>
+                  <TextBlock Text="IP PUBLIQUE" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="N_PublicIp" Text="--" Style="{StaticResource ValBig}" FontSize="16"/>
+                  <Button x:Name="GetPublicIp" Content="Recuperer" Style="{StaticResource BtnAccent}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="2" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="DNS" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="N_Dns" Text="--" Foreground="#111827" FontSize="12"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button x:Name="DnsGoogle"  Content="Google"     Style="{StaticResource Btn}" Margin="0,0,6,0"/>
+                    <Button x:Name="DnsCF"      Content="Cloudflare" Style="{StaticResource Btn}" Margin="0,0,6,0"/>
+                    <Button x:Name="DnsOpenDNS" Content="OpenDNS"    Style="{StaticResource Btn}"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="PING / TRACEROUTE / WHOIS" Style="{StaticResource STitle}"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBox x:Name="TxtHost" Style="{StaticResource Input}" Text="8.8.8.8" Width="160" Margin="0,0,8,0"/>
+                    <Button x:Name="DoPing"    Content="Ping"    Style="{StaticResource Btn}" Margin="0,0,6,0"/>
+                    <Button x:Name="DoTracert" Content="Tracert" Style="{StaticResource Btn}" Margin="0,0,6,0"/>
+                    <Button x:Name="DoWhois"   Content="Whois"   Style="{StaticResource Btn}"/>
+                  </StackPanel>
+                  <RichTextBox x:Name="Log_Ping" Style="{StaticResource LogRTB}" Height="140"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="SCAN PORTS" Style="{StaticResource STitle}"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBox x:Name="TxtScanHost"  Style="{StaticResource Input}" Text="127.0.0.1" Width="110" Margin="0,0,6,0"/>
+                    <TextBox x:Name="TxtScanPorts" Style="{StaticResource Input}" Text="1-1024"     Width="70"  Margin="0,0,6,0"/>
+                    <Button x:Name="ScanPorts" Content="Scanner" Style="{StaticResource BtnAccent}"/>
+                  </StackPanel>
+                  <RichTextBox x:Name="Log_Ports" Style="{StaticResource LogRTB}" Height="140"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="RÉSOLUTION DNS" Style="{StaticResource STitle}"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBox x:Name="TxtNslookup" Style="{StaticResource Input}" Text="google.com" Width="120" Margin="0,0,8,0"/>
+                    <Button x:Name="DoNslookup" Content="Resoudre" Style="{StaticResource Btn}"/>
+                  </StackPanel>
+                  <RichTextBox x:Name="Log_Dns" Style="{StaticResource LogRTB}" Height="80"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="3,0">
+                <StackPanel>
+                  <TextBlock Text="ADAPTATEURS &amp; RESET" Style="{StaticResource STitle}"/>
+                  <Button x:Name="ShowAdapters"  Content="Voir adaptateurs"  Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="ResetWinsock"  Content="Reset Winsock"     Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="ResetTcpIp"    Content="Reset TCP/IP"      Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="FlushDns"      Content="Vider cache DNS"   Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="RenewDhcp"     Content="Renouveler DHCP"   Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="2" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="TEST LATENCE" Style="{StaticResource STitle}"/>
+                  <Button x:Name="SpeedLatency" Content="Tester latences" Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <RichTextBox x:Name="Log_Speed" Style="{StaticResource LogRTB}" Height="100"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE NETTOYAGE -->
+        <ScrollViewer x:Name="P_Clean" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Nettoyage Systeme" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Liberez de l'espace -- temp, logs, cache, prefetch, WinSxS" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,4,0">
+                <StackPanel><TextBlock Text="TEMP WINDOWS" Style="{StaticResource STitle}"/>
+                <TextBlock x:Name="C_TmpWin" Text="--" Style="{StaticResource ValBig}"/>
+                <Button x:Name="CleanTempWin" Content="Nettoyer" Style="{StaticResource BtnDanger}" HorizontalAlignment="Left" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="4,0">
+                <StackPanel><TextBlock Text="TEMP USER" Style="{StaticResource STitle}"/>
+                <TextBlock x:Name="C_TmpUsr" Text="--" Style="{StaticResource ValBig}"/>
+                <Button x:Name="CleanTempUsr" Content="Nettoyer" Style="{StaticResource BtnDanger}" HorizontalAlignment="Left" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="2" Margin="4,0">
+                <StackPanel><TextBlock Text="CORBEILLE" Style="{StaticResource STitle}"/>
+                <TextBlock x:Name="C_Recycle" Text="--" Style="{StaticResource ValBig}"/>
+                <Button x:Name="EmptyRecycle" Content="Vider" Style="{StaticResource BtnDanger}" HorizontalAlignment="Left" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="3" Margin="4,0,0,0">
+                <StackPanel><TextBlock Text="PREFETCH" Style="{StaticResource STitle}"/>
+                <TextBlock x:Name="C_Prefetch" Text="--" Style="{StaticResource ValBig}"/>
+                <Button x:Name="CleanPrefetch" Content="Nettoyer" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+            </Grid>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="NETTOYAGE AVANCÉ" Style="{StaticResource STitle}"/>
+                  <Button x:Name="CleanLogs"     Content="Nettoyer logs Event Viewer"    Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="CleanThumbs"   Content="Nettoyer cache thumbnails"     Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="CleanWUpdate"  Content="Nettoyer cache Windows Update" Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="CleanRecent"   Content="Nettoyer fichiers recents"     Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="AnalyzeWinSxS" Content="Analyser WinSxS"              Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="CompressWinSxS" Content="Compresser WinSxS (DISM)"    Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,10,0,3"/>
+                  <Button x:Name="CleanAll"      Content="TOUT NETTOYER"                Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,8,0,0" FontWeight="SemiBold"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="ANALYSE ESPACE" Style="{StaticResource STitle}" Margin="0"/>
+                    <Button x:Name="AnalyzeClean" Content="Analyser" Style="{StaticResource Btn}" Margin="10,0,0,0" Padding="10,4"/>
+                  </StackPanel>
+                  <RichTextBox x:Name="Log_Clean" Style="{StaticResource LogRTB}" Height="260"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE SÉCURITÉ -->
+        <ScrollViewer x:Name="P_Security" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Securite Systeme" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Firewall, Defender, demarrage, services, audit" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="FIREWALL" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="Sec_Fw" Text="--" FontSize="13" Foreground="#111827"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button x:Name="EnableFW"  Content="Activer"    Style="{StaticResource BtnAccent}" Margin="0,0,8,0"/>
+                    <Button x:Name="DisableFW"  Content="Desactiver" Style="{StaticResource BtnDanger}"/>
+                  </StackPanel>
+                  <Button x:Name="ShowFwRules" Content="Voir regles actives" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="3,0">
+                <StackPanel>
+                  <TextBlock Text="WINDOWS DEFENDER" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="Sec_Def" Text="--" FontSize="13" Foreground="#111827"/>
+                  <Button x:Name="DefenderScan"   Content="Analyse rapide"      Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,10,0,4"/>
+                  <Button x:Name="DefenderUpdate" Content="Mettre a jour defs"  Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,4"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="2" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="MISES À JOUR" Style="{StaticResource STitle}"/>
+                  <Button x:Name="CheckUpdates"  Content="Verifier MAJ"    Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="UpdateHistory" Content="Historique MAJ"  Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="UpdatePolicy"  Content="Politique MAJ"   Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,4"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="DÉMARRAGE AUTO" Style="{StaticResource STitle}"/>
+                  <Button x:Name="LoadStartup" Content="Charger" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+                  <ListBox x:Name="Sec_Startup" Style="{StaticResource GlassList}" Height="140"/>
+                  <Button x:Name="DisableStartup" Content="Desactiver selectionne" Style="{StaticResource BtnDanger}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="AUDIT" Style="{StaticResource STitle}"/>
+                  <Button x:Name="AuditServices"   Content="Services suspects"       Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+                  <Button x:Name="ListConnections" Content="Connexions actives"      Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+                  <RichTextBox x:Name="Log_Sec" Style="{StaticResource LogRTB}" Height="140"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE BENCHMARK -->
+        <ScrollViewer x:Name="P_Bench" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Benchmark" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Testez CPU, RAM et disque" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="CPU" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="B_CpuScore" Text="--" Style="{StaticResource ValBig}"/>
+                  <TextBlock x:Name="B_CpuSub"   Text="Score" Style="{StaticResource LblMuted}"/>
+                  <ProgressBar x:Name="PB_BenchCpu" Margin="0,8,0,10" Value="0" Maximum="100"/>
+                  <Button x:Name="BenchCpu" Content="Lancer CPU" Style="{StaticResource BtnAccent}" HorizontalAlignment="Left"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="3,0">
+                <StackPanel>
+                  <TextBlock Text="RAM" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="B_RamScore" Text="--" Style="{StaticResource ValBig}"/>
+                  <TextBlock x:Name="B_RamSub"   Text="Score" Style="{StaticResource LblMuted}"/>
+                  <ProgressBar x:Name="PB_BenchRam" Margin="0,8,0,10" Value="0" Maximum="100"/>
+                  <Button x:Name="BenchRam" Content="Lancer RAM" Style="{StaticResource BtnAccent}" HorizontalAlignment="Left"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="2" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="DISQUE" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="B_DiskScore" Text="--" Style="{StaticResource ValBig}"/>
+                  <TextBlock x:Name="B_DiskSub"   Text="Score" Style="{StaticResource LblMuted}"/>
+                  <ProgressBar x:Name="PB_BenchDisk" Margin="0,8,0,10" Value="0" Maximum="100"/>
+                  <Button x:Name="BenchDisk" Content="Lancer Disque" Style="{StaticResource BtnAccent}" HorizontalAlignment="Left"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Border Style="{StaticResource Card}">
+              <StackPanel><TextBlock Text="RÉSULTATS" Style="{StaticResource STitle}"/>
+              <RichTextBox x:Name="Log_Bench" Style="{StaticResource LogRTB}" Height="200"/></StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE GAMING -->
+        <ScrollViewer x:Name="P_Gaming" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Tweaks Gaming" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Latence, priorites, timers, GPU scheduling" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="RÉSEAU / LATENCE" Style="{StaticResource STitle}"/>
+                  <Button x:Name="DisableNagle"      Content="Desact. Nagle Algorithm"    Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="NetworkPriority"   Content="Priorite reseau Gaming"     Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="TimerResolution"   Content="Timer resolution 0.5ms"     Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="DisableCpuThrottle" Content="Desact. throttling CPU"    Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="OptimizeBuffers"   Content="Optimiser buffers reseau"   Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="GPU &amp; SYSTÈME" Style="{StaticResource STitle}"/>
+                  <Button x:Name="EnableGpuSched"   Content="GPU Hardware Scheduling"    Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="DisableHpet"      Content="Desact. HPET"              Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="GamePriority"     Content="Priorite HIGH jeux actifs"  Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="KillGameBar"      Content="Desact. Xbox Game Bar"     Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="EnableMsi"        Content="Mode MSI IRQ GPU"          Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="PROFIL COMPLET" Style="{StaticResource STitle}"/>
+                  <Button x:Name="ApplyGamingProfile" Content="APPLIQUER PROFIL GAMING" Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" FontWeight="SemiBold" Margin="0,4"/>
+                  <Button x:Name="RestoreDefaults"    Content="Restaurer defauts"       Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,8"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel><TextBlock Text="JOURNAL" Style="{StaticResource STitle}"/>
+                <RichTextBox x:Name="Log_Gaming" Style="{StaticResource LogRTB}" Height="100"/></StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE DRIVERS -->
+        <ScrollViewer x:Name="P_Drivers" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Gestionnaire de Drivers" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Listez, exportez et gerez les pilotes" Style="{StaticResource PageSub}"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="PILOTES INSTALLÉS" Style="{StaticResource STitle}" Margin="0"/>
+                    <Button x:Name="LoadDrivers"  Content="Charger"           Style="{StaticResource Btn}"       Margin="10,0,0,0" Padding="10,4"/>
+                    <Button x:Name="OpenDevMgr"   Content="Gest. periph."     Style="{StaticResource BtnAccent}" Margin="6,0,0,0"  Padding="10,4"/>
+                  </StackPanel>
+                  <ListBox x:Name="Drv_List" Style="{StaticResource GlassList}" Height="260"/>
+                  <Button x:Name="ExportDrivers" Content="Exporter liste (TXT)" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="ACTIONS" Style="{StaticResource STitle}"/>
+                  <Button x:Name="FindUnsigned"   Content="Drivers non-signes"           Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Find3rdParty"   Content="Drivers 3rd party"            Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="FindRecent"     Content="Drivers recents (30j)"        Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="BackupDrivers"  Content="Sauvegarder drivers"          Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <TextBlock Text="VÉRIFICATION" Style="{StaticResource STitle}" Margin="0,12,0,0"/>
+                  <Button x:Name="RunVerifier"    Content="Driver Verifier"              Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <TextBlock Text="JOURNAL" Style="{StaticResource STitle}" Margin="0,12,0,0"/>
+                  <RichTextBox x:Name="Log_Drv" Style="{StaticResource LogRTB}" Height="100"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE RÉPARATION -->
+        <ScrollViewer x:Name="P_Repair" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Reparation Windows" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="SFC, DISM, CHKDSK, BCD, GPO" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="SFC" Style="{StaticResource STitle}"/>
+                  <Button x:Name="RunSfc"       Content="sfc /scannow"     Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="RunSfcVerify" Content="SFC -- Analyse"   Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,4"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="3,0">
+                <StackPanel>
+                  <TextBlock Text="DISM" Style="{StaticResource STitle}"/>
+                  <Button x:Name="RunDism"      Content="DISM RestoreHealth" Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="RunDismCheck" Content="DISM CheckHealth"   Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="RunDismScan"  Content="DISM ScanHealth"    Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,4"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="2" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="CHKDSK" Style="{StaticResource STitle}"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <TextBox x:Name="ChkDskDrive" Style="{StaticResource Input}" Text="C:" Width="50" Margin="0,0,8,0"/>
+                    <Button x:Name="RunChkDsk" Content="CHKDSK" Style="{StaticResource Btn}"/>
+                  </StackPanel>
+                  <Button x:Name="RunChkDskFull" Content="CHKDSK /f /r (redemarrage)" Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,4"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="AUTRES RÉPARATIONS" Style="{StaticResource STitle}"/>
+                  <Button x:Name="RepairBcd"   Content="Reconstruire BCD"           Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="RepairMbr"   Content="Reparer MBR"                Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="ResetGPO"    Content="Reinit. strategies groupe"  Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="ResetStore"  Content="Vider cache Windows Store"  Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="RepairDotNet" Content="Reparer .NET Framework"    Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,4"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel><TextBlock Text="JOURNAL" Style="{StaticResource STitle}"/>
+                <RichTextBox x:Name="Log_Repair" Style="{StaticResource LogRTB}" Height="200"/></StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE DÉPENDANCES -->
+        <ScrollViewer x:Name="P_Dependencies" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Dependances &amp; Sante" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Scan automatique des runtimes, jauges sante et reparation 1-clic" Style="{StaticResource PageSub}"/>
+
+            <!-- Score global -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="260"/></Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                  <TextBlock Text="SCORE GLOBAL SYSTÈME" Style="{StaticResource STitle}"/>
+                  <TextBlock x:Name="HealthScoreTxt" Text="-- / 100" FontSize="42" FontWeight="SemiBold" Foreground="#111827"/>
+                  <TextBlock x:Name="HealthScoreSub" Text="Lancez un scan pour obtenir votre score" Style="{StaticResource LblMuted}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <ProgressBar x:Name="HealthScore" Value="0" Maximum="100" Height="18" Margin="0,0,0,12"
+                               Foreground="#059669" Background="#E5E7EB"/>
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="BtnScanDeps" Content="Scanner les dependances" Style="{StaticResource BtnAccent}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnFixAll"   Content="Tout reparer"            Style="{StaticResource BtnDanger}" IsEnabled="False"/>
+                  </StackPanel>
+                </StackPanel>
+              </Grid>
+            </Border>
+
+            <!-- Jauges individuelles -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+              <StackPanel>
+                <TextBlock Text="ÉTAT DES DÉPENDANCES" Style="{StaticResource STitle}"/>
+                <Grid Margin="0,4,0,0">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="Composant"  Grid.Column="0" Style="{StaticResource STitle}" Margin="0"/>
+                  <TextBlock Text="Version"    Grid.Column="1" Style="{StaticResource STitle}" Margin="0"/>
+                  <TextBlock Text="Statut"     Grid.Column="2" Style="{StaticResource STitle}" Margin="0"/>
+                  <TextBlock Text="Jauge"      Grid.Column="3" Style="{StaticResource STitle}" Margin="0"/>
+                  <TextBlock Text="Action"     Grid.Column="4" Style="{StaticResource STitle}" Margin="0"/>
+                </Grid>
+                <Rectangle Height="1" Fill="#E5E7EB" Margin="0,4,0,8"/>
+                <Grid Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text=".NET 8 Runtime" Grid.Column="0" FontSize="12" Foreground="#374151" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepVer_dotnet8" Text="--" Grid.Column="1" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepLbl_dotnet8" Text="--" Grid.Column="2" FontSize="12" FontWeight="Medium" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <ProgressBar x:Name="DepBar_dotnet8" Grid.Column="3" Value="0" Maximum="100" Height="8" VerticalAlignment="Center"/>
+                  <Button x:Name="DepFix_dotnet8" Grid.Column="4" Content="Reparer" Style="{StaticResource BtnDanger}" Padding="8,4" FontSize="11" IsEnabled="False"/>
+                </Grid>
+                <Grid Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text=".NET 6 Runtime" Grid.Column="0" FontSize="12" Foreground="#374151" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepVer_dotnet6" Text="--" Grid.Column="1" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepLbl_dotnet6" Text="--" Grid.Column="2" FontSize="12" FontWeight="Medium" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <ProgressBar x:Name="DepBar_dotnet6" Grid.Column="3" Value="0" Maximum="100" Height="8" VerticalAlignment="Center"/>
+                  <Button x:Name="DepFix_dotnet6" Grid.Column="4" Content="Reparer" Style="{StaticResource BtnDanger}" Padding="8,4" FontSize="11" IsEnabled="False"/>
+                </Grid>
+                <Grid Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text=".NET Framework 4.8" Grid.Column="0" FontSize="12" Foreground="#374151" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepVer_netfx48" Text="--" Grid.Column="1" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepLbl_netfx48" Text="--" Grid.Column="2" FontSize="12" FontWeight="Medium" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <ProgressBar x:Name="DepBar_netfx48" Grid.Column="3" Value="0" Maximum="100" Height="8" VerticalAlignment="Center"/>
+                  <Button x:Name="DepFix_netfx48" Grid.Column="4" Content="Reparer" Style="{StaticResource BtnDanger}" Padding="8,4" FontSize="11" IsEnabled="False"/>
+                </Grid>
+                <Grid Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="VC++ Redist x64" Grid.Column="0" FontSize="12" Foreground="#374151" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepVer_vcrx64" Text="--" Grid.Column="1" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepLbl_vcrx64" Text="--" Grid.Column="2" FontSize="12" FontWeight="Medium" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <ProgressBar x:Name="DepBar_vcrx64" Grid.Column="3" Value="0" Maximum="100" Height="8" VerticalAlignment="Center"/>
+                  <Button x:Name="DepFix_vcrx64" Grid.Column="4" Content="Reparer" Style="{StaticResource BtnDanger}" Padding="8,4" FontSize="11" IsEnabled="False"/>
+                </Grid>
+                <Grid Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="VC++ Redist x86" Grid.Column="0" FontSize="12" Foreground="#374151" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepVer_vcrx86" Text="--" Grid.Column="1" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepLbl_vcrx86" Text="--" Grid.Column="2" FontSize="12" FontWeight="Medium" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <ProgressBar x:Name="DepBar_vcrx86" Grid.Column="3" Value="0" Maximum="100" Height="8" VerticalAlignment="Center"/>
+                  <Button x:Name="DepFix_vcrx86" Grid.Column="4" Content="Reparer" Style="{StaticResource BtnDanger}" Padding="8,4" FontSize="11" IsEnabled="False"/>
+                </Grid>
+                <Grid Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="DirectX Runtime" Grid.Column="0" FontSize="12" Foreground="#374151" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepVer_directx" Text="--" Grid.Column="1" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepLbl_directx" Text="--" Grid.Column="2" FontSize="12" FontWeight="Medium" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <ProgressBar x:Name="DepBar_directx" Grid.Column="3" Value="0" Maximum="100" Height="8" VerticalAlignment="Center"/>
+                  <Button x:Name="DepFix_directx" Grid.Column="4" Content="Reparer" Style="{StaticResource BtnDanger}" Padding="8,4" FontSize="11" IsEnabled="False"/>
+                </Grid>
+                <Grid Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="WebView2 Runtime" Grid.Column="0" FontSize="12" Foreground="#374151" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepVer_webview2" Text="--" Grid.Column="1" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepLbl_webview2" Text="--" Grid.Column="2" FontSize="12" FontWeight="Medium" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <ProgressBar x:Name="DepBar_webview2" Grid.Column="3" Value="0" Maximum="100" Height="8" VerticalAlignment="Center"/>
+                  <Button x:Name="DepFix_webview2" Grid.Column="4" Content="Reparer" Style="{StaticResource BtnDanger}" Padding="8,4" FontSize="11" IsEnabled="False"/>
+                </Grid>
+                <Grid Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="Java JRE" Grid.Column="0" FontSize="12" Foreground="#374151" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepVer_java" Text="--" Grid.Column="1" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepLbl_java" Text="--" Grid.Column="2" FontSize="12" FontWeight="Medium" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <ProgressBar x:Name="DepBar_java" Grid.Column="3" Value="0" Maximum="100" Height="8" VerticalAlignment="Center"/>
+                  <Button x:Name="DepFix_java" Grid.Column="4" Content="Reparer" Style="{StaticResource BtnDanger}" Padding="8,4" FontSize="11" IsEnabled="False"/>
+                </Grid>
+                <Grid Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="Winget" Grid.Column="0" FontSize="12" Foreground="#374151" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepVer_winget" Text="--" Grid.Column="1" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="DepLbl_winget" Text="--" Grid.Column="2" FontSize="12" FontWeight="Medium" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                  <ProgressBar x:Name="DepBar_winget" Grid.Column="3" Value="0" Maximum="100" Height="8" VerticalAlignment="Center"/>
+                  <Button x:Name="DepFix_winget" Grid.Column="4" Content="Reparer" Style="{StaticResource BtnDanger}" Padding="8,4" FontSize="11" IsEnabled="False"/>
+                </Grid>
+              </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+              <StackPanel><TextBlock Text="JOURNAL" Style="{StaticResource STitle}"/>
+              <RichTextBox x:Name="Log_Dep" Style="{StaticResource LogRTB}" Height="100"/></StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE LOGITHÈQUE -->
+        <ScrollViewer x:Name="P_Software" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Logitheque" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Catalogue d'applications -- installation silencieuse via winget" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="160"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBox x:Name="SoftFilter" Style="{StaticResource Input}" Text="Rechercher..." Margin="0,0,8,0"/>
+              <ComboBox x:Name="SoftCatFilter" Grid.Column="1" Margin="0,0,8,0">
+                <ComboBoxItem Content="Toutes" IsSelected="True"/>
+                <ComboBoxItem Content="Capture"/>
+                <ComboBoxItem Content="Navigateur"/>
+                <ComboBoxItem Content="Media"/>
+                <ComboBoxItem Content="Outils"/>
+                <ComboBoxItem Content="Monitoring"/>
+                <ComboBoxItem Content="Communication"/>
+                <ComboBoxItem Content="Dev"/>
+                <ComboBoxItem Content="Securite"/>
+                <ComboBoxItem Content="Systeme"/>
+              </ComboBox>
+              <Button x:Name="BtnSelectAll" Grid.Column="2" Content="Tout cocher" Style="{StaticResource Btn}" Margin="0,0,8,0"/>
+              <Button x:Name="BtnClearSel"  Grid.Column="3" Content="Effacer sel." Style="{StaticResource Btn}"/>
+            </Grid>
+            <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Margin="0,0,0,12">
+              <ScrollViewer Height="440" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="SoftPanel" Margin="12"/>
+              </ScrollViewer>
+            </Border>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <RichTextBox x:Name="Log_Soft" Style="{StaticResource LogRTB}" Height="80" Margin="0,0,12,0"/>
+              <Button x:Name="BtnInstallSelected" Grid.Column="1" Content="Installer la selection"
+                      Style="{StaticResource BtnAccent}" IsEnabled="False" VerticalAlignment="Bottom" Padding="16,10"/>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- PAGE PRÉ-INSTALLATION -->
+        <ScrollViewer x:Name="P_Install" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+          <StackPanel Margin="24,20,24,24">
+            <TextBlock Text="Pre-installation" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Runtimes, dependances et fonctionnalites Windows" Style="{StaticResource PageSub}"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,4,0">
+                <StackPanel><TextBlock Text=".NET" Style="{StaticResource STitle}"/>
+                <TextBlock x:Name="I_DotNet" Text="--" FontSize="11" Foreground="#374151"/>
+                <Button x:Name="CheckDotNet" Content="Detecter" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="4,0">
+                <StackPanel><TextBlock Text="VC++" Style="{StaticResource STitle}"/>
+                <TextBlock x:Name="I_VCpp" Text="--" FontSize="11" Foreground="#374151"/>
+                <Button x:Name="CheckVCpp" Content="Detecter" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="2" Margin="4,0">
+                <StackPanel><TextBlock Text="DIRECTX" Style="{StaticResource STitle}"/>
+                <TextBlock x:Name="I_DX" Text="--" FontSize="11" Foreground="#374151"/>
+                <Button x:Name="CheckDX" Content="Detecter" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="3" Margin="4,0,0,0">
+                <StackPanel><TextBlock Text="WINGET" Style="{StaticResource STitle}"/>
+                <TextBlock x:Name="I_Winget" Text="--" FontSize="11" Foreground="#374151"/>
+                <Button x:Name="CheckWinget" Content="Detecter" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+            </Grid>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="RUNTIMES &amp; FRAMEWORKS" Style="{StaticResource STitle}"/>
+                  <Button x:Name="Inst_DotNet8" Content=".NET 8 Runtime (x64)"        Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_DotNet6" Content=".NET 6 Runtime (x64)"        Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_NetFx48" Content=".NET Framework 4.8"          Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_VCpp"    Content="VC++ Redist 2015-2022 x64"   Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_VCppx86" Content="VC++ Redist 2015-2022 x86"   Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_DX"      Content="DirectX End-User Runtime"    Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_Java"    Content="Java JRE 21 (LTS)"           Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_WebView2" Content="WebView2 Runtime"           Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="OUTILS ESSENTIELS" Style="{StaticResource STitle}"/>
+                  <Button x:Name="Inst_7zip"   Content="7-Zip"           Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_Npp"    Content="Notepad++"       Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_VLC"    Content="VLC"             Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_Chrome" Content="Google Chrome"   Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_Firefox" Content="Firefox"        Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_GPUZ"   Content="GPU-Z"           Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_CPUZ"   Content="CPU-Z"           Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Inst_CDI"    Content="CrystalDiskInfo" Style="{StaticResource Btn}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Grid.Column="0" Margin="0,0,6,0">
+                <StackPanel>
+                  <TextBlock Text="FONCTIONNALITÉS WINDOWS" Style="{StaticResource STitle}"/>
+                  <Button x:Name="Feat_HyperV"  Content="Activer Hyper-V"               Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Feat_WSL"     Content="Activer WSL 2"                 Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Feat_NetFx35" Content="Activer .NET 3.5 (legacy)"     Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Feat_Sandbox" Content="Activer Windows Sandbox"       Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Feat_SSH"     Content="Activer OpenSSH Client"        Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                  <Button x:Name="Feat_Telnet"  Content="Activer Telnet Client"         Style="{StaticResource Btn}"       HorizontalAlignment="Stretch" Margin="0,3"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Grid.Column="1" Margin="6,0,0,0">
+                <StackPanel>
+                  <TextBlock Text="PROFILS GROUPÉS" Style="{StaticResource STitle}"/>
+                  <Button x:Name="Profile_Desktop" Content="Profil Bureau"  Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="Profile_Gamer"   Content="Profil Gamer"   Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="Profile_Dev"     Content="Profil Dev"     Style="{StaticResource BtnAccent}" HorizontalAlignment="Stretch" Margin="0,4"/>
+                  <Button x:Name="Profile_All"     Content="Tout installer" Style="{StaticResource BtnDanger}" HorizontalAlignment="Stretch" Margin="0,8,0,4" FontWeight="SemiBold"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Border Style="{StaticResource Card}">
+              <StackPanel><TextBlock Text="JOURNAL D'INSTALLATION" Style="{StaticResource STitle}"/>
+              <RichTextBox x:Name="Log_Install" Style="{StaticResource LogRTB}" Height="100"/></StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
