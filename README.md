@@ -1,121 +1,127 @@
 # Swiss ToolsBox
 
-> **Windows System Manager** — Outil de gestion système Windows moderne, open-source et gratuit.
+> **Windows System Manager** — A modern, open-source, and free all-in-one Windows system management tool.
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Platform](https://img.shields.io/badge/platform-Windows-blue)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Electron](https://img.shields.io/badge/Electron-28-47848F)
+![PowerShell](https://img.shields.io/badge/PowerShell-5.1-blue)
 
 ---
 
-## Présentation
+## Overview
 
-Swiss ToolsBox est un outil de gestion système Windows complet, avec une interface moderne construite sur **Electron** et une logique système propulsée par **PowerShell**. Il centralise en un seul endroit tout ce dont vous avez besoin pour maintenir, optimiser et diagnostiquer votre PC Windows.
+Swiss ToolsBox is a comprehensive Windows system management tool with a modern interface built on **Electron** and system logic powered by **PowerShell**. It brings everything you need to maintain, optimize, and diagnose your Windows PC into one single, beautiful application.
+
+No bloatware. No telemetry. 100% offline.
 
 ---
 
-## Fonctionnalités
+## Features
 
-### Tableau de bord
-- Score de santé global du système
-- Monitoring CPU, RAM, températures en temps réel
-- Alertes dépendances critiques manquantes
-- Accès rapide aux fonctions principales
+### Dashboard
+- Global system health score with circular gauge
+- Real-time CPU, RAM, and temperature monitoring
+- Missing critical dependency alerts
+- Quick access shortcuts to all main tools
 
-### Système
-- Informations hardware complètes (CPU, RAM, GPU, BIOS)
-- Graphiques en temps réel (60 secondes)
-- Gestionnaire de processus avec kill intégré
+### System
+- Full hardware information (CPU, RAM, GPU, BIOS)
+- Live performance graphs (60-second window)
+- Process manager with one-click kill
 
-### Réseau (6 sous-pages)
-- Vue générale : IP locale/publique, DNS, statistiques trafic
-- Diagnostic : Ping avancé, Traceroute, Whois
-- DNS : Nslookup multi-types, benchmark DNS avec recommandation automatique
-- WiFi : signal, canaux
-- Scanner LAN : détection appareils avec hostname et fabricant
-- Outils avancés : scan ports, reset réseau complet, export configuration
+### Network *(6 sub-pages)*
+| Tab | Content |
+|-----|---------|
+| **Overview** | Local/public IP, active DNS, traffic stats, connection type |
+| **Diagnostic** | Advanced ping, traceroute, WHOIS lookup |
+| **DNS** | Nslookup (multi-type), DNS benchmark with automatic best-server recommendation |
+| **Wi-Fi** | Signal strength, channel, nearby networks |
+| **LAN Scanner** | Device detection with hostname and manufacturer |
+| **Advanced Tools** | Port scan, full network reset, configuration export |
 
-### Nettoyage
-- Fichiers temporaires, corbeille, prefetch, thumbnails
-- Cache Windows Update, logs Event Viewer
-- Nettoyage navigateurs (Chrome, Firefox, Edge)
-- Analyse WinSxS et compression DISM
-- Top 20 fichiers les plus lourds
+### Cleanup
+- Temporary files, recycle bin, prefetch, thumbnails
+- Windows Update cache and Event Viewer logs
+- Browser cache cleanup (Chrome, Firefox, Edge)
+- WinSxS analysis and DISM compression
+- Top 20 largest files finder
 
-### Sécurité
-- Firewall Windows (statut, activation/désactivation, règles)
-- Windows Defender (statut, scan, MAJ définitions)
-- Gestion Windows Update (pause, reprise, historique, KB)
-- Audit services et connexions actives
+### Security
+- Windows Firewall (status, enable/disable, rules management, open/block ports)
+- Windows Defender (status, quick/full scan, definition update)
+- Windows Update management (pause, resume, update history, KB lookup)
+- Remote Desktop (RDP) status and configuration
+- Active services audit and live connection monitoring
 
 ### Benchmark
-- Score CPU (calcul nombres premiers)
-- Bande passante RAM (GB/s)
-- Vitesse disque lecture/écriture (MB/s)
+- CPU score (prime number calculation)
+- RAM bandwidth (GB/s)
+- Disk read/write speed (MB/s)
 
 ### Gaming
-- Mode Safe / Balanced / Extreme avec badge de risque
-- Tweaks réseau : Nagle Algorithm, buffers, priorité
-- Tweaks système : GPU Hardware Scheduling, HPET, timer résolution
-- Rollback automatique après chaque tweak (toast 10s)
-- Profil complet en un clic
+- Three modes: **Safe / Balanced / Extreme** with risk badge
+- Network tweaks: Nagle Algorithm, TCP buffers, priority tuning
+- System tweaks: GPU Hardware Scheduling, HPET, timer resolution
+- Automatic rollback after each tweak (10-second toast notification)
+- Full profile apply in one click
 
 ### Drivers
-- Liste complète des pilotes installés
-- Filtrage : tiers, non-signés, récents (30j)
-- Export TXT et sauvegarde DISM
+- Complete list of all installed drivers
+- Filters: third-party, unsigned, recently installed (last 30 days)
+- Export to TXT and DISM driver backup
 
-### Réparation
-- SFC /scannow, DISM RestoreHealth/CheckHealth/ScanHealth
-- ChkDsk (lecture + planifié au reboot)
-- Reconstruction BCD et MBR (avec double confirmation)
-- Reset GPO, Store, réseau complet
+### Repair
+- SFC /scannow, DISM RestoreHealth / CheckHealth / ScanHealth
+- ChkDsk (live read + scheduled on reboot)
+- BCD and MBR rebuild *(with double confirmation)*
+- GPO reset, Windows Store reset, full network stack reset
 
-### Dépendances & Santé
-- Scan parallèle de 9 composants : .NET 8/6, .NET FX 4.8, VC++ x64/x86, DirectX, WebView2, Java, Winget
-- Score de santé global /100 avec jauge circulaire
-- Réparation 1-clic via winget
+### Dependencies & Health
+- Parallel scan of 9 components: .NET 8/6, .NET Framework 4.8, VC++ x64/x86, DirectX, WebView2, Java, Winget
+- Global health score /100 with circular gauge
+- One-click repair via winget
 
-### Logithèque (39 apps)
-- 9 catégories : Capture, Navigateur, Média, Outils, Monitoring, Communication, Dev, Sécurité, Système
-- Installation silencieuse groupée via winget
-- Mise à jour globale (winget upgrade --all)
-- 5 packs prédéfinis : Gaming, Dev, Bureau, Streaming, Creator
+### Software Library *(39 apps)*
+- 9 categories: Capture, Browser, Media, Utilities, Monitoring, Communication, Dev, Security, System
+- Silent batch installation via winget
+- Global update (winget upgrade --all)
+- 5 preset packs: Gaming, Dev, Office, Streaming, Creator
 
-### Pré-installation
-- Runtimes et frameworks en 1 clic
-- Fonctionnalités Windows (Hyper-V, WSL 2, Sandbox, SSH)
-- Profils groupés (Bureau, Gamer, Dev)
+### Pre-Install
+- Runtimes and frameworks in one click (.NET, VC++, WebView2, Java)
+- Windows Features activation (Hyper-V, WSL 2, Sandbox, SSH)
+- Grouped install profiles (Office, Gamer, Developer)
 
 ### Fresh Install
-- Guide interactif 7 étapes après formatage
-- Détection automatique du profil machine
-- Workflow complet de A à Z
+- Interactive 7-step guide for post-format setup
+- Automatic machine profile detection
+- Complete A-to-Z workflow
 
-### SMART & Disques
-- Santé, température, heures de fonctionnement
-- Secteurs réalloués, erreurs lecture/écriture
+### SMART & Disks
+- Drive health, temperature, and running hours
+- Reallocated sectors, read/write error counts
 
 ### Backup & Restore
-- Historique de tous les tweaks appliqués
-- Rollback individuel ou global
-- Export/Import profil JSON
+- Full history of all applied tweaks
+- Individual or global rollback
+- JSON profile export/import
 
 ---
 
 ## Installation
 
-### Pré-requis
-- Windows 10/11 64-bit
-- [Node.js 18+](https://nodejs.org)
+### Requirements
+- Windows 10 / 11 (64-bit)
+- [Node.js 18+](https://nodejs.org) *(only needed to run from source)*
 
-### Méthode simple
-1. Téléchargez la dernière [Release](https://github.com/SwissToolsBox/SwissToolsBox/releases)
-2. Lancez l'installeur `.exe` **ou** extrayez la version portable
-3. Lancez `Swiss ToolsBox.exe`
+### Easy method — Release
+1. Download the latest [Release](https://github.com/SwissToolsBox/SwissToolsBox/releases)
+2. Run the `.exe` installer **or** extract the portable version
+3. Launch `Swiss ToolsBox.exe`
 
-### Depuis le code source
+### From source
 ```bash
 git clone https://github.com/SwissToolsBox/SwissToolsBox.git
 cd SwissToolsBox
@@ -123,7 +129,7 @@ npm install
 npm start
 ```
 
-Ou double-cliquez sur `LANCER.bat` (installe automatiquement les dépendances).
+Or simply double-click `LANCER.bat` — it installs dependencies automatically and launches the app.
 
 ---
 
@@ -132,58 +138,61 @@ Ou double-cliquez sur `LANCER.bat` (installe automatiquement les dépendances).
 ```
 SwissToolsBox/
 ├── src/
-│   ├── main.js          # Electron main process (sécurisé)
-│   ├── preload.js       # contextBridge IPC
-│   ├── renderer.js      # Logique UI complète
-│   ├── index.html       # Interface principale
+│   ├── main.js          # Electron main process (hardened)
+│   ├── preload.js       # contextBridge IPC bridge
+│   ├── renderer.js      # Full UI logic (Vanilla JS)
+│   ├── index.html       # Main interface
 │   ├── style/           # CSS design system
-│   └── i18n/            # Traductions FR/EN
+│   └── i18n/            # Translations (EN / FR)
 ├── ps/
-│   ├── shared/          # Helpers PowerShell réutilisables
-│   └── modules/         # Un module PS par page
-└── splash.html          # Écran de démarrage
+│   ├── shared/          # Reusable PowerShell helpers
+│   └── modules/         # One PS module per page
+├── splash.html          # Startup splash screen
+└── LANCER.bat           # Quick-launch script
 ```
 
-**Stack :** Electron 28 + Vanilla JS + PowerShell 5.1 (JSON stdout)
+**Stack:** Electron 28 · Vanilla JS · PowerShell 5.1 (JSON stdout)
 
 ---
 
-## Sécurité
+## Security Model
 
-- `contextIsolation: true` et `sandbox: true` — pas de `nodeIntegration`
-- Whitelist stricte des modules PowerShell autorisés
-- Jamais d'`Invoke-Expression` ou d'input utilisateur brut dans les commandes
-- Double confirmation sur toutes les actions dangereuses (BCD, MBR)
-- Rollback disponible avant chaque modification de registre
+Swiss ToolsBox is built with security first:
 
-> Swiss ToolsBox n'envoie aucune donnée sur Internet. Aucune télémétrie. 100% offline.
+- `contextIsolation: true` and `sandbox: true` — no `nodeIntegration`
+- Strict allowlist of authorized PowerShell modules
+- No `Invoke-Expression`, no raw user input injected into commands
+- Double confirmation on all destructive actions (BCD rebuild, MBR write)
+- Rollback available before every registry modification
 
----
-
-## Avertissement
-
-Swiss ToolsBox est un outil de gestion système avancé. Certaines fonctionnalités modifient des paramètres Windows, suppriment des fichiers ou désinstallent des applications.
-
-**Toute utilisation est sous votre entière responsabilité.** Créez un point de restauration système avant toute opération sensible.
+> Swiss ToolsBox **never sends any data to the Internet**. No telemetry. No analytics. Fully offline.
 
 ---
 
-## Contribuer
+## Disclaimer
 
-Les contributions sont les bienvenues !
+Swiss ToolsBox is an advanced system management tool. Some features modify Windows settings, delete files, or uninstall applications.
 
-1. Fork le repo
-2. Créez une branche : `git checkout -b feature/ma-feature`
-3. Committez : `git commit -m 'feat: ajout de ma feature'`
-4. Push : `git push origin feature/ma-feature`
-5. Ouvrez une Pull Request
+**Use at your own risk.** Always create a system restore point before running sensitive operations.
 
 ---
 
-## Licence
+## Contributing
 
-MIT — voir [LICENSE](LICENSE)
+Contributions are welcome!
+
+1. Fork the repository
+2. Create your branch: `git checkout -b feature/my-feature`
+3. Commit your changes: `git commit -m 'feat: add my feature'`
+4. Push to the branch: `git push origin feature/my-feature`
+5. Open a Pull Request
 
 ---
 
-*Swiss ToolsBox — L'outil de maintenance Windows que vous méritez.*
+## License
+
+MIT — see [LICENSE](LICENSE)
+
+---
+
+*Swiss ToolsBox — The Windows maintenance tool you deserve.*
